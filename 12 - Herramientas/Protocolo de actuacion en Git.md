@@ -94,7 +94,7 @@ Los commits recolocados tienen el mismo contenido, pero Git los considera commit
 
 ## 2. Reglas de oro
 
-1. **Nunca trabajes directamente en `main` ni en `dev`.** Crea siempre una rama `feature/...` a partir de `dev`.
+1. **Nunca trabajes directamente en `main` ni en `dev`.** Crea siempre una rama de trabajo (`feature/...`, `bugfix/...` o `chore/...`) a partir de `dev`.
 2. **Los cambios solo entran en `dev` o en `main` mediante un Pull Request (PR)**, nunca con un `git push` directo.
 3. **Cada PR lo revisa la otra persona** antes de fusionarlo.
 4. **Haz `rebase` solo sobre tu propia rama `feature/...`**, nunca sobre `dev` ni `main`.
@@ -108,10 +108,51 @@ Los commits recolocados tienen el mismo contenido, pero Git los considera commit
 | Rama | Para qué sirve | ¿Quién escribe en ella? |
 |------|----------------|-------------------------|
 | `main` | Versión estable, lista para producción. | Solo mediante PR desde `dev`. |
-| `dev` | Rama de desarrollo, donde se juntan todas las funcionalidades. | Solo mediante PR desde ramas `feature/...`. |
-| `feature/...` | Rama temporal para una funcionalidad concreta. Sale de `dev`. | La persona que desarrolla esa funcionalidad. |
+| `dev` | Rama de desarrollo, donde se juntan todas las funcionalidades. | Solo mediante PR desde ramas de trabajo (`feature/...`, `bugfix/...`, `chore/...`). |
+| `feature/...`, `bugfix/...`, `chore/...` | Ramas temporales de trabajo (funcionalidad, corrección o mantenimiento). Salen de `dev`. | La persona que desarrolla esa funcionalidad. |
 
-Ejemplos de nombres de rama: `feature/login`, `feature/api-client`, `feature/calculadora`.
+### Cómo nombrar las ramas que salen de `dev`
+
+Las ramas de trabajo se nombran según **[Conventional Branch](<Conventional Branch.md>)**, que es la referencia en caso de duda. Aquí tienes el resumen de lo que necesitas para este protocolo.
+
+El formato es siempre **`tipo/descripcion`**:
+
+```text
+feature/login
+───┬─── ──┬──
+   │      └── descripcion: qué se hace en la rama
+   └───────── tipo: para qué sirve la rama
+```
+
+Tipos que se usan en las ramas que salen de `dev`:
+
+| Tipo | Cuándo usarlo | Ejemplo |
+|------|---------------|---------|
+| `feature/` | Añadir una **nueva funcionalidad**. | `feature/login` |
+| `bugfix/` | **Corregir un error** encontrado durante el desarrollo. | `bugfix/login-redirect` |
+| `chore/` | **Tareas de mantenimiento** que no añaden funcionalidad (dependencias, configuración, documentación…). | `chore/update-dependencies` |
+
+> `hotfix/` (corrección urgente en producción) y `release/` (preparar una versión) también existen en Conventional Branch, pero este protocolo no cubre su flujo: todo el trabajo sale de `dev` y llega a `main` mediante el PR de la [sección 6](#6-pasar-los-cambios-de-dev-a-main).
+
+Reglas para la descripción:
+
+- **Solo minúsculas y números**: `feature/login`, no `feature/Login`.
+- **Palabras separadas por guiones** (`-`), sin espacios ni guiones bajos: `feature/api-client`, no `feature/api client` ni `feature/api_client`.
+- **Sin guiones repetidos ni al principio o al final**: `feature/new-login`, no `feature/new--login` ni `feature/new-login-`.
+- **Sin tildes, `ñ` ni caracteres especiales**: `feature/configuracion`, no `feature/configuración`.
+- **Con el número de la issue, si la hay**, en minúsculas: `feature/issue-12-login`.
+- **Corta y concreta**: `feature/registro`, no `feature/cosas` ni `feature/cambios-varios-del-formulario-de-registro-y-login`.
+
+| ✅ Correcto | ❌ Incorrecto | Por qué |
+|------------|--------------|---------|
+| `feature/login` | `login` | Falta el tipo. |
+| `feature/api-client` | `feature/API_Client` | Mayúsculas y guion bajo. |
+| `feature/calculadora` | `feature/calculadora nueva` | Contiene un espacio. |
+| `feature/configuracion` | `feature/configuración` | Contiene una tilde. |
+| `bugfix/login-redirect` | `arreglo/login` | `arreglo` no es un tipo válido. |
+| `feature/registro` | `feature/cambios` | No dice qué se hace. |
+
+> En el resto del documento se usa `feature/...` como ejemplo, pero todo funciona igual con `bugfix/...` y `chore/...`.
 
 Recorrido del código:
 
