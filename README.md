@@ -160,6 +160,7 @@ Actualmente, el repositorio cuenta con documentación sobre diferentes conceptos
 | --- | --- |
 | [Conventional Commits](<12 - Herramientas/Conventional Commits.md>) | Convención para escribir mensajes de *commit* claros: formato, tipos habituales (`feat`, `fix`, `docs`…), ejemplos, buenas prácticas y flujo básico. |
 | [Conventional Branch](<12 - Herramientas/Conventional Branch.md>) | Convención para nombrar ramas de Git: formato `<tipo>/<descripción>`, tipos (`feature`, `bugfix`, `hotfix`, `release`, `chore`), reglas de nomenclatura, ejemplos válidos e inválidos, prefijos para agentes de IA, relación con Conventional Commits y flujo básico. |
+| [Protocolo de actuación en Git](<12 - Herramientas/Protocolo de actuacion en Git.md>) | Flujo de trabajo en equipo (dos personas) con ramas `main`, `dev` y `feature/...`: conceptos básicos y *rebase* explicado con dibujos, reglas de oro, flujo completo de una tarea hasta `dev` (*Pull Request*, revisión y *Squash and merge*), paso de `dev` a `main` con *tags*, escenarios habituales (conflictos, *push* rechazado, cambios pedidos en la revisión, errores comunes), protección de ramas en GitHub y chuleta de comandos. |
 | [Docker y *multi-stage build*](<12 - Herramientas/Docker.md>) | Qué problema resuelve Docker, conceptos básicos (imagen, contenedor, capa, volumen) y comandos esenciales; de un primer `Dockerfile` mejorable a un *multi-stage build* para Spring Boot (caché de dependencias, extracción de capas y usuario sin privilegios), configuración con variables de entorno, Docker Compose con aplicación y base de datos, alternativa con *Buildpacks* y buenas prácticas. |
 
 ### 🌐 Web, HTTP y APIs REST
@@ -210,6 +211,7 @@ Este repositorio está pensado para **crecer progresivamente**. Actualmente se h
 - [x] Logging con Log4j
 - [x] Conventional Commits
 - [x] Conventional Branch
+- [x] Protocolo de trabajo en equipo con Git (ramas, *Pull Requests* y revisión de código)
 - [x] Seguridad y criptografía (JCA)
 - [x] Anotaciones
 - [x] Reflexión (*Reflection*)
@@ -338,7 +340,8 @@ Documentacion-Java/
 ├── 12 - Herramientas/
 │   ├── Conventional Branch.md
 │   ├── Conventional Commits.md
-│   └── Docker.md
+│   ├── Docker.md
+│   └── Protocolo de actuacion en Git.md
 ├── 13 - Web y APIs/
 │   ├── Api rest.md
 │   ├── Jackson y json.md
@@ -444,7 +447,7 @@ Actualmente, el repositorio contiene documentación relacionada con:
 - 🎭 Mockito 5 (*mocks*, *stubs*, *spies* y verificación de interacciones)
 - 🔄 Test-Driven Development (TDD)
 - 📝 Log4j 2 (2.26.x)
-- 🌿 Git (convención de *commits* con Conventional Commits y de nombres de ramas con Conventional Branch)
+- 🌿 Git y GitHub (convención de *commits* con Conventional Commits, de nombres de ramas con Conventional Branch y flujo de trabajo en equipo con *Pull Requests*, *rebase* y protección de ramas)
 - 📦 Maven y 🐘 Gradle (configuración de dependencias dentro de las guías de JUnit, AssertJ, Mockito, TDD y Log4j)
 - 🌐 HTTP, APIs REST y JSON con Jackson 3
 - 🌱 Spring Framework 7 y Spring Boot 4 (IoC, inyección de dependencias, Bean Validation y *Problem Details*)
@@ -492,7 +495,7 @@ No es necesario seguir un orden concreto, ya que cada documento está pensado pa
 15. [JUnit: visión general](<08 - Testing/JUnit - Vision general e introduccion.md>), [JUnit paso a paso](<08 - Testing/JUnit - Aprende a escribir pruebas paso a paso.md>), [AssertJ](<08 - Testing/AssertJ - Guia para empezar desde cero.md>), [Mockito](<08 - Testing/Mockito - Aprende a escribir pruebas paso a paso.md>) y [TDD](<08 - Testing/Test-Driven Development (TDD).md>): pruebas automatizadas.
 16. [Log4J: gestión de registros](<09 - Logging/Log4J - Gestion de Registros.md>) y [Log4J: guía](<09 - Logging/Log4J - Guia.md>): registro de información (primero los conceptos y después la práctica).
 17. [Guía de seguridad](<11 - Seguridad/Guia de seguridad.md>) y [Arquitectura criptográfica](<11 - Seguridad/Arquitectura criptografica.md>): seguridad y criptografía.
-18. [Conventional Commits](<12 - Herramientas/Conventional Commits.md>) y [Conventional Branch](<12 - Herramientas/Conventional Branch.md>): buenas prácticas con Git (mensajes de *commit* y nombres de ramas).
+18. [Conventional Commits](<12 - Herramientas/Conventional Commits.md>) y [Conventional Branch](<12 - Herramientas/Conventional Branch.md>): buenas prácticas con Git (mensajes de *commit* y nombres de ramas). Después, el [Protocolo de actuación en Git](<12 - Herramientas/Protocolo de actuacion en Git.md>) para trabajar en pareja con ramas y *Pull Requests*.
 19. [BBDD: tipos de datos](<10 - Bases de datos/SQL/BBDD - Tipos de datos.md>), [Entidad-Relación: diagrama](<10 - Bases de datos/SQL/Entidad - Relacion - Diagrama.md>) y [Entidad-Relación: PlantUML](<10 - Bases de datos/SQL/Entidad - Relacion - PlantUML.md>): diseño y modelado de bases de datos relacionales.
 20. [NoSQL y diferencias con SQL](<10 - Bases de datos/NoSQL/Diferencias entre nosql y sql.md>), [MongoDB: modelado de datos y diseño](<10 - Bases de datos/NoSQL/MongoDB - modelado de datos y diseno.md>) y [MongoDB: tutoriales](<10 - Bases de datos/NoSQL/MongoDB - tutoriales.md>): bases de datos NoSQL con MongoDB (conviene leerlas en este orden).
 21. [Protocolo HTTP](<13 - Web y APIs/Protocolo http.md>), [API REST](<13 - Web y APIs/Api rest.md>) y [Jackson y JSON](<13 - Web y APIs/Jackson y json.md>): fundamentos de la web y de las APIs antes de entrar en Spring.
