@@ -207,3 +207,4 @@ Un buen commit debe ser **claro, específico, pequeño y relacionado con un úni
 ## Ver también
 
 - [Conventional Branch](<Conventional Branch.md>): convención equivalente para nombrar las ramas de Git (`feature/add-login`, `fix/header-bug`…).
+- [Protocolo de actuación en Git](<Protocolo de actuacion en Git.md>): flujo de trabajo entre dos personas con ramas `main`, `dev` y `feature/...`, *Pull Requests* y revisión de código.

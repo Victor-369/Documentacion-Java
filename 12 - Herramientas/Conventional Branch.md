@@ -262,3 +262,4 @@ Rama: feature/add-dark-mode
 
 - Especificación oficial: <https://conventionalbranch.org/>
 - Convención de mensajes de *commit*: [Conventional Commits](<Conventional Commits.md>)
+- Trabajo en equipo con ramas `main`, `dev` y `feature/...`: [Protocolo de actuación en Git](<Protocolo de actuacion en Git.md>)
