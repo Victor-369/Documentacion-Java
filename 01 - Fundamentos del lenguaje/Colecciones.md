@@ -43,6 +43,17 @@ Map (NO extiende Collection)
 
 La Java Collections Framework provee interfaces como `List`, `Set` y `Map`, y clases como `ArrayList`, `HashSet`, `HashMap`, etc. que implementan esas interfaces. Un buen recurso mental: **las interfaces definen qué se puede hacer, las clases son las herramientas que lo hacen**.
 
+### Programa contra la interfaz
+
+Al declarar una variable, un parámetro o un tipo de retorno, usa la **interfaz** (`List`, `Set`, `Map`) y deja la clase concreta solo para el `new`:
+
+```java
+List<String> nombres = new ArrayList<>();    // recomendado
+ArrayList<String> otros = new ArrayList<>(); // funciona, pero ata el código a ArrayList
+```
+
+Así puedes cambiar de implementación (por ejemplo, de `ArrayList` a `LinkedList`) modificando una sola línea, y los métodos que reciben un `List` aceptan cualquier lista. Usa el tipo concreto solo cuando necesites un método que la interfaz no tiene (por ejemplo, `firstKey()` de `TreeMap`).
+
 ### Tabla comparativa de interfaces
 
 | Interfaz | Clases comunes | Descripción |
@@ -181,6 +192,25 @@ edades.getOrDefault("Marta", 0); // 0, no lanza excepción
 edades.putIfAbsent("Ana", 99);   // no sobrescribe, ya existe la clave
 edades.forEach((k, v) -> System.out.println(k + " -> " + v)); // orden no garantizado
 ```
+
+### Operaciones habituales de `Map`
+
+```java
+Map<String, Integer> edades = new HashMap<>();
+edades.put("Ana", 30);          // añade; si la clave existe, reemplaza el valor y devuelve el anterior
+edades.put("Luis", 25);
+edades.get("Ana");              // 30 (devuelve null si la clave no existe)
+edades.containsKey("Ana");      // true
+edades.containsValue(25);       // true
+edades.remove("Luis");          // elimina la clave y devuelve su valor (25)
+edades.size();                  // 1
+
+edades.keySet();                // vista de las claves:  [Ana]
+edades.values();                // vista de los valores: [30]
+edades.entrySet();              // vista de los pares:   [Ana=30]
+```
+
+`keySet()`, `values()` y `entrySet()` devuelven **vistas** del mapa, no copias: si eliminas algo de ellas (por ejemplo, `edades.keySet().remove("Ana")`), también desaparece del mapa.
 
 ### Ejemplo: `LinkedHashMap`
 
@@ -398,6 +428,30 @@ while (it.hasNext()) {
 nombres.forEach(System.out::println);
 ```
 
+### Recorrer un `Map`
+
+Un `Map` no se puede recorrer directamente con for-each, porque no es un `Iterable`. Se recorre una de sus vistas; la más útil es `entrySet()`, que da cada par como un `Map.Entry`:
+
+```java
+Map<String, Integer> edades = new LinkedHashMap<>();
+edades.put("Ana", 30);
+edades.put("Luis", 25);
+
+// Pares clave-valor
+for (Map.Entry<String, Integer> e : edades.entrySet()) {
+    System.out.println(e.getKey() + " -> " + e.getValue());
+}
+
+// Solo claves o solo valores
+for (String nombre : edades.keySet()) { System.out.println(nombre); }
+for (int edad : edades.values())      { System.out.println(edad); }
+
+// forEach + lambda
+edades.forEach((k, v) -> System.out.println(k + " -> " + v));
+```
+
+Recorrer `entrySet()` es más eficiente que recorrer `keySet()` y llamar a `get(clave)` en cada vuelta. Además, `e.setValue(...)` cambia el valor en el propio mapa. Para eliminar elementos mientras recorres, no uses `remove` dentro del for-each, porque lanza `ConcurrentModificationException`. Usa `edades.entrySet().removeIf(e -> e.getValue() > 28)` o un `Iterator`.
+
 ---
 
 ## 13. Genéricos
@@ -531,6 +585,15 @@ Thread.ofVirtual().start(() -> {
 - Si necesitas primer/último elemento o vista invertida de forma uniforme, apóyate en las interfaces `Sequenced*`.
 - Para inmutabilidad rápida, usa `List.of()`, `Set.of()`, `Map.of()` (Java 9+).
 - Para concurrencia, usa el paquete `java.util.concurrent` en lugar de sincronizar manualmente.
+- Declara las variables con la interfaz (`List`, `Set`, `Map`), no con la clase concreta.
+
+### Comparativa rápida
+
+| Colección | Duplicados | Orden | Acceso por índice | Almacena | Implementación más usada |
+|---|---|---|---|---|---|
+| `List` | Sí | Sí, el de inserción (o por posición) | Sí | Elementos | `ArrayList` |
+| `Set` | No | `HashSet`: ninguno garantizado · `LinkedHashSet`: inserción · `TreeSet`: ordenado | No | Elementos únicos | `HashSet` |
+| `Map` | Claves no; valores sí | `HashMap`: ninguno garantizado · `LinkedHashMap`: inserción · `TreeMap`: ordenado por clave | No (se accede por clave) | Pares clave-valor | `HashMap` |
 
 ---
 
