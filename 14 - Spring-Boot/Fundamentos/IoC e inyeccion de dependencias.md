@@ -117,6 +117,45 @@ Un **bean** es, sencillamente, **un objeto creado y gestionado por el contenedor
   o configuración              crea y conecta                 con sus dependencias
 ```
 
+## Cómo funciona: el arranque paso a paso
+
+Veamos qué ocurre por dentro cuando arranca una aplicación con estas dos clases (que verás declaradas en las secciones siguientes):
+
+- `EmailNotificador`, anotada con `@Component`, implementa `Notificador`.
+- `PedidoService`, anotada con `@Service`, recibe un `Notificador` en su constructor.
+
+```
+ 1. ESCANEO          Spring recorre el paquete de la clase principal y sus subpaquetes
+                     buscando clases con @Component, @Service, @Repository...
+                     → encuentra EmailNotificador y PedidoService
+                                   │
+                                   ▼
+ 2. DEFINICIONES     Para cada una anota una "ficha" (bean definition): qué clase es,
+                     su nombre ("emailNotificador", "pedidoService"), su ámbito...
+                     Todavía NO ha creado ningún objeto.
+                                   │
+                                   ▼
+ 3. DEPENDENCIAS     Mira los constructores y deduce quién necesita a quién:
+                       PedidoService ──necesita──▶ Notificador
+                       ¿Qué bean es un Notificador? → EmailNotificador
+                                   │
+                                   ▼
+ 4. CREACIÓN         Crea los objetos en el orden correcto (primero las dependencias):
+                       a) new EmailNotificador()
+                       b) new PedidoService(emailNotificador)   ◀── aquí se "inyecta"
+                                   │
+                                   ▼
+ 5. INICIALIZACIÓN   Ejecuta los métodos @PostConstruct (si los hay).
+                                   │
+                                   ▼
+ 6. LISTO            Los beans quedan guardados en el contenedor. Cada vez que otro
+                     bean necesite un PedidoService, recibirá ESE mismo objeto.
+```
+
+La idea clave: **Spring hace exactamente lo mismo que hacía nuestro método `main` a mano** (crear los objetos con `new` y pasarlos por el constructor), pero lo hace solo, en el orden correcto y para todas las clases de la aplicación.
+
+> **Importante:** la inyección busca los *beans* **por tipo**. Spring no se fija en el nombre de la clase `EmailNotificador`, sino en que *es un* `Notificador`. Por eso `PedidoService` puede depender de la interfaz sin saber qué implementación recibirá.
+
 ## Cómo declarar *beans*
 
 Hay dos formas principales.
@@ -175,6 +214,29 @@ public class AppConfig {
 ```
 
 A partir de aquí, cualquier *bean* que necesite un `Clock` lo recibirá automáticamente.
+
+#### Métodos `@Bean` con parámetros
+
+Si el objeto que creas necesita a su vez otros *beans*, decláralos como **parámetros del método**: Spring los inyecta igual que en un constructor.
+
+```java
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Clock reloj() {
+        return Clock.systemDefaultZone();
+    }
+
+    // Spring pasa aquí el bean "reloj" definido arriba
+    @Bean
+    public GeneradorFacturas generadorFacturas(Clock reloj) {
+        return new GeneradorFacturas(reloj);
+    }
+}
+```
+
+> El nombre de un *bean* creado con `@Bean` es el **nombre del método** (`reloj`, `generadorFacturas`).
 
 ## Cómo inyectar dependencias
 
@@ -245,7 +307,7 @@ Es la más corta, pero **no se recomienda**: el atributo no puede ser `final`, l
 
 ## Varias implementaciones de la misma interfaz
 
-Si hay dos *beans* que implementan `Notificador`, Spring no sabe cuál elegir y la aplicación **no arranca**: lanza un error indicando que esperaba un único *bean* y ha encontrado dos.
+Si hay dos *beans* que implementan `Notificador`, Spring no sabe cuál elegir y la aplicación **no arranca**: lanza una `NoUniqueBeanDefinitionException` indicando que esperaba un único *bean* y ha encontrado dos.
 
 ```java
 @Component
@@ -272,6 +334,13 @@ Cuando no se indique otra cosa, se usará `EmailNotificador`.
 Por defecto, el nombre de un *bean* anotado es el de la clase con la primera letra en minúscula (`smsNotificador`).
 
 ```java
+package com.ejemplo.tienda.alerta;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import com.ejemplo.tienda.notificacion.Notificador;
+
 @Service
 public class AlertaService {
 
@@ -282,6 +351,8 @@ public class AlertaService {
     }
 }
 ```
+
+> **¿Y si hay `@Primary` y `@Qualifier` a la vez?** Gana `@Qualifier`: es una petición explícita para ese punto de inyección. `@Primary` solo decide cuando nadie ha pedido nada concreto.
 
 ### Recibir todas las implementaciones
 
@@ -303,6 +374,28 @@ public class DifusionService {
 
 Spring inyecta una lista con **todos** los *beans* de tipo `Notificador`.
 
+### `@Profile`: una implementación según el entorno
+
+A veces quieres una implementación distinta según dónde se ejecute la aplicación: en producción, enviar emails de verdad; en desarrollo, solo escribirlos en la consola. Con `@Profile` el *bean* solo se crea si ese **perfil** está activo:
+
+```java
+@Component
+@Profile("prod")
+public class EmailNotificador implements Notificador { ... }
+
+@Component
+@Profile("dev")
+public class ConsolaNotificador implements Notificador { ... }
+```
+
+El perfil activo se elige en `application.properties` (o con una variable de entorno al arrancar):
+
+```properties
+spring.profiles.active=dev
+```
+
+Como en cada ejecución solo existe **uno** de los dos *beans*, no hay conflicto y `PedidoService` no necesita cambiar nada.
+
 ## Ámbitos (*scopes*) de un *bean*
 
 El **ámbito** indica cuántas instancias crea Spring de un *bean* y cuánto tiempo viven.
@@ -321,6 +414,8 @@ public class GeneradorInforme { ... }
 ```
 
 > **Importante:** como los *singleton* se comparten entre todas las peticiones (que pueden llegar a la vez desde distintos hilos), **no guardes en sus atributos datos que cambien con cada petición**. Un servicio debería contener solo sus dependencias (`final`) y no "estado" de un usuario concreto.
+
+> **Cuidado con un `prototype` dentro de un `singleton`:** si un servicio *singleton* recibe por constructor un *bean* `prototype`, la inyección ocurre **una sola vez** (al crear el servicio), así que siempre usará la misma instancia. Si necesitas una nueva cada vez, inyecta un `ObjectProvider<GeneradorInforme>` y llama a `getObject()` en el momento en que la necesites.
 
 ## Ciclo de vida de un *bean*
 
@@ -359,6 +454,16 @@ public class CacheProductos {
 Si `A` necesita a `B` y `B` necesita a `A` (directa o indirectamente) mediante sus constructores, Spring no puede crear ninguno de los dos y **la aplicación no arranca**. Spring Boot, por defecto, no permite referencias circulares.
 
 Casi siempre indica un **problema de diseño**: las dos clases están demasiado acopladas. La solución habitual es extraer la parte común a una tercera clase de la que dependan ambas.
+
+## Errores comunes
+
+| Síntoma | Causa habitual | Solución |
+|---|---|---|
+| La aplicación no arranca: `NoSuchBeanDefinitionException` (o "*required a bean of type ... that could not be found*"). | La clase no tiene `@Component` (ni un estereotipo), o está **fuera del paquete** de la clase principal y el escaneo no la encuentra. | Anotar la clase y colocarla en el paquete principal o en un subpaquete. Ver [Spring y Spring Boot](<Spring y Spring-Boot.md>). |
+| La aplicación no arranca: `NoUniqueBeanDefinitionException`. | Hay varios *beans* del mismo tipo. | `@Primary`, `@Qualifier`, `@Profile` o inyectar una `List`. |
+| Un atributo inyectado vale `null`. | Has creado el objeto tú con `new`. Ese objeto **no es un bean**: Spring no sabe que existe y no le inyecta nada. | Pedir el objeto por inyección en lugar de crearlo con `new`. |
+| `NullPointerException` en una prueba unitaria. | La clase usa inyección en el atributo (`@Autowired` en el campo) y en la prueba no hay Spring que lo rellene. | Usar inyección por constructor y pasar las dependencias en la prueba. |
+| La aplicación no arranca: "*The dependencies of some of the beans form a cycle*". | Dependencia circular. | Ver [Dependencias circulares](#dependencias-circulares). |
 
 ## Ver el contenedor en acción
 
@@ -403,8 +508,18 @@ Al arrancar verás el aviso del pedido y el número total de *beans*: muchos de 
 - **Inversión de Control:** un *framework* se encarga de crear y conectar los objetos.
 - El **contenedor IoC** de Spring (`ApplicationContext`) crea y gestiona los **beans**.
 - Se declaran *beans* con `@Component` y sus estereotipos (`@Service`, `@Repository`, `@RestController`…) o con métodos `@Bean` dentro de una clase `@Configuration`.
-- Con varias implementaciones: `@Primary`, `@Qualifier` o inyectar una `List`.
+- Al arrancar, Spring **escanea** las clases, **deduce** quién necesita a quién (por tipo), las **crea** en orden y las **conecta**.
+- Los métodos `@Bean` también pueden recibir otros *beans* como parámetros.
+- Con varias implementaciones: `@Primary`, `@Qualifier` (que tiene prioridad), `@Profile` o inyectar una `List`.
 - El ámbito por defecto es **singleton**: no guardes en él estado de cada petición.
+- Un objeto creado con `new` no es un *bean*: Spring no le inyecta nada.
+
+## Para saber más
+
+- [Principio SOLID](<../../07 - Diseno/Principios/Principio SOLID.md>): la "D" (Inversión de Dependencias) es la base de depender de interfaces.
+- [Cohesión y acoplamiento](<../../07 - Diseno/Principios/Cohesion y acoplamiento.md>): por qué conviene reducir el acoplamiento entre clases.
+- [Spring y Spring Boot](<Spring y Spring-Boot.md>): `@SpringBootApplication`, escaneo de componentes y configuración.
+- [Testing y TDD](<../Testing/Testing y TDD.md>): cómo sustituir *beans* por *mocks* con `@MockitoBean`.
 
 ## Referencias
 
