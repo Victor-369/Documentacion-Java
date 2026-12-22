@@ -27,7 +27,6 @@ Log4J permite clasificar los mensajes según su importancia, por ejemplo:
 - `TRACE`: cuando se necesita un nivel de detalle muy elevado, normalmente para analizar problemas específicos durante el desarrollo o la depuración.
 - `DEBUG`: para información útil durante la depuración de la aplicación, como valores de variables, flujo de ejecución o detalles internos.
 - `INFO`: para registrar eventos normales y relevantes del funcionamiento de la aplicación, como el inicio de un servicio, una operación completada o una conexión establecida.
-- `DEBUG`: para información útil durante la depuración de la aplicación, como valores de variables, flujo de ejecución o detalles internos.
 ### Producción
 - `INFO`: para registrar eventos normales y relevantes del funcionamiento de la aplicación, como el inicio de un servicio, una operación completada o una conexión establecida.
 - `WARN`: cuando ocurre una situación inesperada o potencialmente problemática, pero la aplicación puede continuar funcionando.

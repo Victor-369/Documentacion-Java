@@ -358,7 +358,7 @@ double d        = 2.5;
 double cientif  = 1.5e3;             // 1500.0
 
 char letra      = 'A';               // comillas simples
-char unicode    = 'ñ';          // ñ
+char unicode    = '\u00F1';     // ñ
 boolean activo  = true;
 ```
 
@@ -425,7 +425,7 @@ String texto = null;
 IO.println(texto.length());   // 💥 NullPointerException
 ```
 
-Desde Java 14, el mensaje de error indica exactamente qué era `null`: `Cannot invoke "String.length()" because "texto" is null`. (Si el código se compiló sin información de depuración, en lugar del nombre de la variable aparece algo como `"<local1>"`; los IDE y Maven/Gradle la incluyen por defecto).
+Desde Java 15 (en Java 14 había que activarlo con `-XX:+ShowCodeDetailsInExceptionMessages`), el mensaje de error indica exactamente qué era `null`: `Cannot invoke "String.length()" because "texto" is null`. (Si el código se compiló sin información de depuración, en lugar del nombre de la variable aparece algo como `"<local1>"`; los IDE y Maven/Gradle la incluyen por defecto).
 
 ### 6.2. String
 

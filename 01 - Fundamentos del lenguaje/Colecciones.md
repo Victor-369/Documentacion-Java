@@ -32,8 +32,8 @@ Iterable
   └── Collection
         ├── List           (ArrayList, LinkedList, Vector...)
         ├── Set            (HashSet, LinkedHashSet, TreeSet...)
-        ├── Queue          (PriorityQueue, ArrayDeque...)
-        └── Deque          (ArrayDeque, LinkedList...)
+        └── Queue          (PriorityQueue, ArrayDeque...)
+              └── Deque    (ArrayDeque, LinkedList...)
 
 Map (NO extiende Collection)
         ├── HashMap

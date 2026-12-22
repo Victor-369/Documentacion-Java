@@ -1,7 +1,7 @@
 # NoSQL y diferencias con SQL
 
 > **Fuente principal:** [¿Qué es NoSQL? — MongoDB](https://www.mongodb.com/es/resources/basics/databases/nosql-explained)
-> **Revisado:** octubre de 2026 · **Versión actual de MongoDB:** 9.0 (la página original todavía anuncia la 8.0 en su cabecera; la 9.0 se publicó el 29 de septiembre de 2026).
+> **Revisado:** octubre de 2026 · **Versión actual de MongoDB:** 9.0 (la página original todavía anuncia la 8.0 en su cabecera; la 9.0 se publicó el 28 de septiembre de 2026, según sus notas de versión).
 
 > 🌱 **En Spring Boot:** para usar MongoDB desde una aplicación Java con Spring Data MongoDB (documentos, repositorios, `MongoTemplate` y transacciones), consulta [Spring Data MongoDB](<../../14 - Spring-Boot/Persistencia/Spring data mongodb.md>).
 
@@ -130,7 +130,7 @@ Admiten varios modelos (documental, grafo, clave-valor…) sobre un único motor
 ## 3. Breve historia
 
 - **Años 70-90:** el almacenamiento es caro. El modelo relacional y la **normalización** buscan evitar a toda costa la duplicación de datos.
-- **Principios de los 2000:** Google publica el artículo sobre **Bigtable** (2006) y Amazon el de **Dynamo** (2007), que inspiran muchos sistemas distribuidos posteriores.
+- **Mediados de los 2000:** Google publica el artículo sobre **Bigtable** (2006) y Amazon el de **Dynamo** (2007), que inspiran muchos sistemas distribuidos posteriores.
 - **2009:** auge del término NoSQL y aparición de bases de datos documentales como **MongoDB** y **CouchDB**.
 - **Década de 2010:** se generalizan los distintos tipos de NoSQL, impulsados por:
   - El abaratamiento del almacenamiento (deja de ser prioritario evitar la duplicación; lo importante pasa a ser la **productividad del desarrollador**).
@@ -256,7 +256,7 @@ db.usuarios.updateOne(
 | **Particionado** | Por tablas, con poda de particiones | *Sharding* automático entre nodos |
 | **Correspondencia con objetos** | Requiere ORM (Hibernate, JPA, Entity Framework…) por el desajuste objeto-relacional | Correspondencia directa; existen ODM opcionales (Mongoose, Spring Data MongoDB…) |
 
-> **Novedad 2026:** MongoDB 9.0 incluye una extensión para **Hibernate ORM**, de modo que los desarrolladores Java pueden seguir usando las API y HQL de Hibernate trabajando sobre MongoDB.
+> **Para Java:** MongoDB ofrece, como producto aparte del servidor (no es una novedad de la 9.0), la **MongoDB Extension for Hibernate ORM**, de modo que los desarrolladores Java pueden seguir usando las API y HQL de Hibernate trabajando sobre MongoDB.
 
 ---
 

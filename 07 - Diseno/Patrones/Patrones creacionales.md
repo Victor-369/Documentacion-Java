@@ -465,7 +465,7 @@ Un pedido tiene cliente, productos, dirección, si es urgente y unas notas. Con 
 new Pedido("Ana", productos, "C/ Mayor 1", true, "");
 ```
 
-¿Qué significa ese `true`? ¿Y la cadena vacía? Hay que ir a mirar el constructor para saberlo. Además, si el orden de dos `String` se cambia por error, el programa compila igual y guarda la dirección en las notas. Este problema se llama **constructor telescópico** (un constructor con demasiados parámetros).
+¿Qué significa ese `true`? ¿Y la cadena vacía? Hay que ir a mirar el constructor para saberlo. Además, si el orden de dos `String` se cambia por error, el programa compila igual y guarda la dirección en las notas. Es el problema que resuelve el *Builder*. Cuando se intenta resolver con una cadena de constructores sobrecargados, cada uno con un parámetro opcional más que el anterior, se obtiene el antipatrón **constructor telescópico** (*Effective Java*, ítem 2).
 
 ### La solución paso a paso
 
@@ -837,7 +837,7 @@ Muestra `Original: Informe mensual [Resumen, Ventas, Gastos, Previsiones]`. La c
 | **GoF (*Gang of Four*)** | Los cuatro autores del libro *Design Patterns* (1994), que dio nombre a los patrones clásicos. |
 | **Fábrica** | Pieza de código (método u objeto) cuya única tarea es crear otros objetos. |
 | **Familia de objetos** | Grupo de objetos pensados para usarse juntos (por ejemplo, todas las piezas del tema oscuro). |
-| **Constructor telescópico** | Constructor con tantos parámetros que es difícil saber qué es cada uno. |
+| **Constructor telescópico** | Cadena de constructores sobrecargados, cada uno con un parámetro opcional más que el anterior; las llamadas acaban siendo largas y difíciles de leer. |
 | **Encadenar llamadas** | Escribir `objeto.a().b().c()`: es posible cuando cada método devuelve el propio objeto. |
 | **Copia superficial** | Copia que comparte con el original las listas y objetos internos. |
 | **Copia profunda** | Copia que también duplica las listas y objetos internos. |

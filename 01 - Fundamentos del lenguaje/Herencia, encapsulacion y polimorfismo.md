@@ -532,7 +532,7 @@ La herencia modela una relación **«es un»** (*is-a*): un perro **es un** anim
 | Atributos y métodos `public` | Sí | Sí |
 | Atributos y métodos `protected` | Sí | Sí |
 | Atributos y métodos de paquete | Sí | Solo si está en el mismo paquete |
-| Atributos y métodos `private` | Sí (forman parte del objeto) | **No**; solo a través de métodos no privados |
+| Atributos y métodos `private` | **No se heredan** (JLS 8.2), aunque su estado existe dentro del objeto | **No**; solo a través de métodos no privados |
 | Constructores | **No se heredan** | Se llaman con `super(...)` |
 | Miembros `static` | Accesibles a través de la subclase | Pertenecen a la clase, no se sobrescriben |
 

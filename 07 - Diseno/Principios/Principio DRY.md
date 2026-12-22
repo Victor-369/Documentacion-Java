@@ -90,13 +90,15 @@ Si mañana se decide que la validación debe ser más estricta, habrá que local
 En Java moderno, la forma más idiomática de centralizar una regla de validación es crear un **tipo propio** con un `record`. La validación se ejecuta en el constructor compacto, de modo que **es imposible crear un `Email` no válido**.
 
 ```java
+import java.util.Locale;
+
 public record Email(String valor) {
 
     public Email {
         if (valor == null || !valor.contains("@") || !valor.contains(".")) {
             throw new IllegalArgumentException("Correo no válido: " + valor);
         }
-        valor = valor.strip().toLowerCase();
+        valor = valor.strip().toLowerCase(Locale.ROOT);
     }
 }
 ```

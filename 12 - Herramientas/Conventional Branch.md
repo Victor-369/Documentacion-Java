@@ -84,7 +84,7 @@ feat/add-login-page
 2. **Las palabras se separan con guiones** (`-`).
    - ✅ `fix/header-bug`
    - ❌ `fix/header bug` (espacio) · ❌ `fix/header_bug` (guion bajo)
-3. **Los puntos (`.`) solo se usan para números de versión.**
+3. **Los puntos (`.`) se permiten, pero lo habitual es usarlos solo en números de versión.**
    - ✅ `release/v1.2.0` · ✅ `chore/upgrade-node-v20.11`
 4. **Nada de guiones o puntos repetidos, ni al principio o al final de la descripción.**
    - ❌ `feature/new--login` (dos guiones seguidos)
@@ -239,7 +239,7 @@ La especificación publica una expresión regular para validar los nombres. Herr
 | Ramas principales sin prefijo | `main`, `master`, `develop` |
 | Solo minúsculas y números | `fix/header-bug` |
 | Palabras separadas por guiones | `chore/update-dependencies` |
-| Puntos solo para versiones | `release/v1.2.0` |
+| Puntos, normalmente solo en versiones | `release/v1.2.0` |
 | Sin guiones o puntos repetidos, ni al principio o al final | `feature/new-login` |
 | Número de ticket en minúsculas | `feature/proj-123-add-login` |
 | Prefijos de IA opcionales | `claude/security-patch` |

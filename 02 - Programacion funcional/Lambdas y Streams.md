@@ -1015,7 +1015,7 @@ Cómo interpretarlo con criterio:
 
 1. **Las diferencias de micro-rendimiento rara vez importan** frente a la legibilidad. El cuello de botella casi nunca es el bucle: suele ser la base de datos, la red o un algoritmo mal elegido.
 2. Los benchmarks manuales engañan (calentamiento de la JVM, optimizaciones del compilador). Si de verdad necesitas medir, usa **JMH**.
-3. **Elige el streams cuando** expresas "qué" quieres (filtrar, transformar, agrupar) y el pipeline se lee de un vistazo.
+3. **Elige un stream cuando** expresas "qué" quieres (filtrar, transformar, agrupar) y el pipeline se lee de un vistazo.
 4. **Elige un bucle cuando** necesitas modificar estado, hacer `break`/`continue`, manejar excepciones comprobadas, o la lógica se vuelve más enrevesada en forma de pipeline.
 5. En caminos calientes con números, usa **streams de primitivos** o un bucle.
 
@@ -1037,7 +1037,9 @@ Sustituye en la mayoría de casos a `.collect(Collectors.toList())`. Devuelve un
 
 ### 20.3. `SequencedCollection` (Java 21)
 
-Las colecciones con orden definido (`List`, `Deque`, `LinkedHashSet`, `LinkedHashMap`...) tienen ahora métodos para acceder a los extremos y para invertirlas:
+Las colecciones con orden definido (`List`, `Deque`, `LinkedHashSet`...) tienen ahora métodos para acceder a los extremos y para invertirlas. Los mapas ordenados, como `LinkedHashMap`, tienen métodos equivalentes a través de `SequencedMap` (`firstEntry()`, `lastEntry()`, `reversed()`…), porque un `Map` no es una `Collection`.
+
+Ejemplo con una lista:
 
 ```java
 List<String> nombres = List.of("Ana", "Luis", "Eva");

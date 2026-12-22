@@ -970,7 +970,7 @@ Fíjate en que el patrón de acceso 2 ("ver un pedido completo") no necesita un 
 - [ ] ¿Algún documento puede acercarse a los 16 MB?
 - [ ] ¿Sé qué datos duplicados existen y cómo se mantienen coherentes?
 - [ ] ¿Necesito realmente transacciones o puede resolverlo el modelo?
-- [ ] ¿Cada consulta frecuente tiene un índice adecuado (regla ESR)?
+- [ ] ¿Cada consulta frecuente tiene un índice adecuado (regla ESR: en los índices compuestos, primero los campos de igualdad, después los de ordenación y por último los de rango; ver [MongoDB: tutoriales](<MongoDB - tutoriales.md>), apartado 3.6)?
 - [ ] ¿Hay índices que no se usan?
 - [ ] ¿He definido validación de esquema en los campos críticos (`constraint` en 9.0 si quiero garantías totales)?
 - [ ] ¿He previsto el versionado del esquema?

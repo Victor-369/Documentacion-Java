@@ -586,7 +586,7 @@ Total con un 10 % de descuento: 62.86 €
 - **Encapsulamiento**: el estado y el comportamiento conviven en el mismo objeto.
 - **Principio de responsabilidad única (SRP)** de SOLID.
 - **Ley de Deméter** y **"Tell, don't ask"**, que reducen el acoplamiento.
-- **Objetos de valor** (*Value Objects*), un concepto central del Diseño Guiado por el Dominio (DDD).
+- **Objetos de valor** (*Value Objects*), un concepto central del Diseño Guiado por el Dominio (DDD); ver [Entidades y objetos de valor](<../../16 - Diseno guiado por el dominio/Entidades y objetos de valor.md>).
 - **Polimorfismo** en lugar de condicionales.
 - **Inmutabilidad**: los *records* y las listas inmutables evitan cambios inesperados.
 

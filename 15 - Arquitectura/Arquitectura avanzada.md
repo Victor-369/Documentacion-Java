@@ -52,313 +52,22 @@ Ocurre cuando muchas peticiones atraviesan las capas **sin que ninguna haga nada
 
 ### El límite de la arquitectura por capas clásica
 
-En la versión clásica, **la capa de negocio depende de la de persistencia**: el servicio usa directamente un `JpaRepository` y las entidades JPA. Eso significa que las reglas de negocio quedan atadas a JPA y a la base de datos. Las arquitecturas de los siguientes apartados resuelven precisamente esto.
+En la versión clásica, **la capa de negocio depende de la de persistencia**: el servicio usa directamente un `JpaRepository` y las entidades JPA. Eso significa que las reglas de negocio quedan atadas a JPA y a la base de datos. El siguiente apartado presenta las arquitecturas que lo resuelven.
 
 ## Arquitectura limpia y hexagonal
 
-### La idea central: la regla de dependencia
-
-La **arquitectura limpia** (*Clean Architecture*, Robert C. Martin) y la **arquitectura hexagonal** (*Ports and Adapters*, Alistair Cockburn) comparten una idea:
+Las arquitecturas **limpia** (*Clean Architecture*, Robert C. Martin) y **hexagonal** (*Ports and Adapters*, Alistair Cockburn) dan respuesta a ese límite. Comparten una idea:
 
 > **El núcleo de la aplicación (el dominio y los casos de uso) no depende de nada externo. Son los detalles (web, base de datos, *frameworks*) los que dependen del núcleo.**
 
-```
-          ┌───────────────────────────────────────────────┐
-          │        Infraestructura (detalles)             │
-          │   Controladores REST, JPA, MongoDB, Kafka…    │
-          │      ┌─────────────────────────────────┐      │
-          │      │   Aplicación (casos de uso)     │      │
-          │      │      ┌───────────────────┐      │      │
-          │      │      │     Dominio       │      │      │
-          │      │      │ entidades y reglas│      │      │
-          │      │      └───────────────────┘      │      │
-          │      └─────────────────────────────────┘      │
-          └───────────────────────────────────────────────┘
+El núcleo define **interfaces** (puertos) con lo que necesita, y la infraestructura las **implementa** (adaptadores). Así, las dependencias apuntan siempre hacia dentro: es el principio de inversión de dependencias aplicado a toda la aplicación.
 
-            Las dependencias apuntan siempre HACIA DENTRO
-```
+Cada una tiene su propio documento, con ejemplos completos en Java y en Spring Boot:
 
-| Capa | Contiene | Depende de |
-|---|---|---|
-| **Dominio** | Entidades de negocio, reglas, excepciones de dominio. Java puro. | Nada |
-| **Aplicación** | Casos de uso ("crear pedido", "cancelar pedido") y **puertos** (interfaces que el caso de uso necesita). | Dominio |
-| **Infraestructura** | **Adaptadores**: controladores REST, repositorios JPA, clientes HTTP, configuración de Spring. | Aplicación y dominio |
-
-### Puertos y adaptadores
-
-- Un **puerto** es una **interfaz** definida por el núcleo que describe lo que necesita ("guardar un pedido", "enviar una notificación").
-- Un **adaptador** es una **implementación** de ese puerto con una tecnología concreta (JPA, MongoDB, email…).
-  - Adaptadores **de entrada** (*driving*): llaman al núcleo. Ejemplo: un controlador REST.
-  - Adaptadores **de salida** (*driven*): el núcleo los usa a través de un puerto. Ejemplo: un repositorio JPA.
-
-```
-   Petición HTTP                                                  Base de datos
-        │                                                               ▲
-        ▼                                                               │
- ┌──────────────┐   usa    ┌──────────────┐  usa   ┌────────┐ implementa ┌──────────────┐
- │ Controlador  │ ───────▶ │ Caso de uso  │ ─────▶ │ Puerto │ ◀───────── │ Adaptador JPA│
- │ (adaptador   │          │ (aplicación) │        │(interf.)│           │ (infraestr.) │
- │  de entrada) │          └──────────────┘        └────────┘            └──────────────┘
- └──────────────┘
-```
-
-Gracias a que el caso de uso solo conoce la **interfaz**, la flecha de dependencia del adaptador JPA apunta **hacia el núcleo** (lo implementa), y no al revés. Es la **inversión de dependencias** aplicada a la arquitectura.
-
-## Ejemplo con Spring Boot
-
-Caso de uso: registrar un cliente con email único.
-
-### Estructura de paquetes
-
-```
-com.ejemplo.tienda.cliente
-├── dominio
-│   ├── Cliente.java                       ← Java puro
-│   └── EmailYaRegistradoException.java
-├── aplicacion
-│   ├── RegistrarCliente.java              ← caso de uso
-│   └── puerto
-│       └── ClienteRepositorio.java        ← puerto de salida (interfaz)
-└── infraestructura
-    ├── web
-    │   ├── ClienteController.java         ← adaptador de entrada
-    │   └── RegistrarClienteRequest.java
-    ├── persistencia
-    │   ├── ClienteJpaEntity.java          ← entidad JPA (detalle técnico)
-    │   ├── ClienteJpaRepository.java      ← Spring Data
-    │   └── ClienteRepositorioJpa.java     ← adaptador de salida
-    └── ClienteConfig.java                 ← conecta todo con Spring
-```
-
-### Dominio: Java puro, sin anotaciones de Spring ni de JPA
-
-```java
-package com.ejemplo.tienda.cliente.dominio;
-
-import java.util.Objects;
-
-public record Cliente(Long id, String nombre, String email) {
-
-    public Cliente {
-        Objects.requireNonNull(nombre, "El nombre es obligatorio");
-        Objects.requireNonNull(email, "El email es obligatorio");
-        email = email.strip().toLowerCase();
-    }
-
-    public static Cliente nuevo(String nombre, String email) {
-        return new Cliente(null, nombre, email);
-    }
-}
-```
-
-```java
-package com.ejemplo.tienda.cliente.dominio;
-
-public class EmailYaRegistradoException extends RuntimeException {
-
-    public EmailYaRegistradoException(String email) {
-        super("El email " + email + " ya está registrado");
-    }
-}
-```
-
-El **constructor compacto** del `record` (`public Cliente { ... }`) valida y normaliza los datos: es imposible crear un `Cliente` inválido.
-
-### Aplicación: el puerto y el caso de uso
-
-```java
-package com.ejemplo.tienda.cliente.aplicacion.puerto;
-
-import com.ejemplo.tienda.cliente.dominio.Cliente;
-
-public interface ClienteRepositorio {
-
-    boolean existeEmail(String email);
-
-    Cliente guardar(Cliente cliente);
-}
-```
-
-```java
-package com.ejemplo.tienda.cliente.aplicacion;
-
-import com.ejemplo.tienda.cliente.aplicacion.puerto.ClienteRepositorio;
-import com.ejemplo.tienda.cliente.dominio.Cliente;
-import com.ejemplo.tienda.cliente.dominio.EmailYaRegistradoException;
-
-public class RegistrarCliente {
-
-    private final ClienteRepositorio repositorio;
-
-    public RegistrarCliente(ClienteRepositorio repositorio) {
-        this.repositorio = repositorio;
-    }
-
-    public Cliente ejecutar(String nombre, String email) {
-        Cliente nuevo = Cliente.nuevo(nombre, email);
-        if (repositorio.existeEmail(nuevo.email())) {
-            throw new EmailYaRegistradoException(nuevo.email());
-        }
-        return repositorio.guardar(nuevo);
-    }
-}
-```
-
-Fíjate: **ni una sola importación de Spring o de JPA**. Este código se puede probar con un repositorio falso en memoria, en milisegundos.
-
-### Infraestructura: el adaptador de persistencia
-
-```java
-package com.ejemplo.tienda.cliente.infraestructura.persistencia;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-
-@Entity
-@Table(name = "clientes")
-class ClienteJpaEntity {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
-
-    @Column(nullable = false)
-    String nombre;
-
-    @Column(nullable = false, unique = true)
-    String email;
-
-    protected ClienteJpaEntity() {
-    }
-
-    ClienteJpaEntity(String nombre, String email) {
-        this.nombre = nombre;
-        this.email = email;
-    }
-}
-```
-
-```java
-package com.ejemplo.tienda.cliente.infraestructura.persistencia;
-
-import org.springframework.data.jpa.repository.JpaRepository;
-
-interface ClienteJpaRepository extends JpaRepository<ClienteJpaEntity, Long> {
-
-    boolean existsByEmail(String email);
-}
-```
-
-```java
-package com.ejemplo.tienda.cliente.infraestructura.persistencia;
-
-import org.springframework.stereotype.Component;
-
-import com.ejemplo.tienda.cliente.aplicacion.puerto.ClienteRepositorio;
-import com.ejemplo.tienda.cliente.dominio.Cliente;
-
-@Component
-class ClienteRepositorioJpa implements ClienteRepositorio {
-
-    private final ClienteJpaRepository jpa;
-
-    ClienteRepositorioJpa(ClienteJpaRepository jpa) {
-        this.jpa = jpa;
-    }
-
-    @Override
-    public boolean existeEmail(String email) {
-        return jpa.existsByEmail(email);
-    }
-
-    @Override
-    public Cliente guardar(Cliente cliente) {
-        var guardado = jpa.save(new ClienteJpaEntity(cliente.nombre(), cliente.email()));
-        return new Cliente(guardado.id, guardado.nombre, guardado.email);
-    }
-}
-```
-
-Las clases de persistencia no son `public`: **nadie fuera de su paquete puede usarlas**. El resto de la aplicación solo ve el puerto `ClienteRepositorio`.
-
-### Infraestructura: configuración y adaptador web
-
-Como `RegistrarCliente` no tiene anotaciones de Spring, se registra como *bean* en una clase de configuración. Aquí también se declara la transacción:
-
-```java
-package com.ejemplo.tienda.cliente.infraestructura;
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-
-import com.ejemplo.tienda.cliente.aplicacion.RegistrarCliente;
-import com.ejemplo.tienda.cliente.aplicacion.puerto.ClienteRepositorio;
-
-@Configuration
-class ClienteConfig {
-
-    @Bean
-    RegistrarCliente registrarCliente(ClienteRepositorio repositorio) {
-        return new RegistrarCliente(repositorio);
-    }
-}
-```
-
-```java
-package com.ejemplo.tienda.cliente.infraestructura.web;
-
-import java.net.URI;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.ejemplo.tienda.cliente.aplicacion.RegistrarCliente;
-
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-
-@RestController
-@RequestMapping("/api/v1/clientes")
-class ClienteController {
-
-    record RegistrarClienteRequest(@NotBlank String nombre, @NotBlank @Email String email) {}
-
-    record ClienteResponse(Long id, String nombre, String email) {}
-
-    private final RegistrarCliente registrarCliente;
-
-    ClienteController(RegistrarCliente registrarCliente) {
-        this.registrarCliente = registrarCliente;
-    }
-
-    @PostMapping
-    @Transactional
-    public ResponseEntity<ClienteResponse> registrar(@Valid @RequestBody RegistrarClienteRequest peticion) {
-        var cliente = registrarCliente.ejecutar(peticion.nombre(), peticion.email());
-        var respuesta = new ClienteResponse(cliente.id(), cliente.nombre(), cliente.email());
-        return ResponseEntity.created(URI.create("/api/v1/clientes/" + cliente.id())).body(respuesta);
-    }
-}
-```
-
-> Poner `@Transactional` en el adaptador de entrada es una de varias opciones. Otra muy común es permitir anotaciones de Spring (`@Service`, `@Transactional`) en la capa de aplicación, aceptando esa dependencia a cambio de menos código de configuración. Elige una y aplícala en todo el proyecto.
-
-### Ventajas e inconvenientes
-
-| Ventajas | Inconvenientes |
+| Documento | Qué encontrarás |
 |---|---|
-| Las reglas de negocio son Java puro, fáciles de leer y de probar. | Más clases y más conversiones (dominio ↔ JPA ↔ DTO). |
-| Cambiar la base de datos o el *framework* afecta solo a los adaptadores. | Más difícil de entender al principio. |
-| Las dependencias son explícitas y controladas. | Puede ser excesivo para un CRUD sencillo. |
+| [Arquitectura hexagonal](<Arquitectura hexagonal.md>) | El problema que plantea Cockburn, dentro y fuera, puertos y adaptadores, lado conductor y conducido, desarrollo por etapas, un ejemplo completo con Spring Boot, cómo probar cada pieza y cómo vigilar las reglas con ArchUnit. |
+| [Arquitectura limpia](<Arquitectura limpia.md>) | Interactores y estructuras de datos simples, los círculos (entidades, casos de uso, adaptadores de interfaz y *frameworks*), la regla de dependencia, cómo cruzar las fronteras, *Screaming Architecture* y su equivalencia con la hexagonal. |
 
 > **No hay una arquitectura "mejor" en abstracto.** Para un CRUD sencillo, la arquitectura por capas basta. Cuando las reglas de negocio son ricas y la aplicación va a vivir muchos años, la arquitectura limpia o hexagonal compensa su coste.
 
@@ -394,7 +103,7 @@ En **package by layer**, el primer nivel de carpetas dice **qué tipo de clase**
 
 ### Combinación con capas o con arquitectura hexagonal
 
-Ambas ideas se combinan: primer nivel por funcionalidad y, **dentro** de cada una, capas o puertos y adaptadores (como en el apartado «Ejemplo con Spring Boot»).
+Ambas ideas se combinan: primer nivel por funcionalidad y, **dentro** de cada una, capas o puertos y adaptadores (como en el ejemplo de la [arquitectura hexagonal](<Arquitectura hexagonal.md>)).
 
 ### Reglas para que funcione
 
@@ -421,14 +130,12 @@ Juntos se conocen como **SOLID**.
 
 - Los patrones clásicos son: **por capas, dirigida por eventos, microkernel, microservicios y basada en espacio**.
 - La arquitectura **por capas** es el punto de partida; mantén las capas **cerradas** y vigila el antipatrón **sumidero**.
-- La arquitectura **limpia/hexagonal** pone el dominio en el centro: los detalles técnicos dependen del núcleo a través de **puertos** (interfaces) y **adaptadores** (implementaciones).
+- La arquitectura **limpia/hexagonal** pone el dominio en el centro: los detalles técnicos dependen del núcleo a través de **puertos** (interfaces) y **adaptadores** (implementaciones). Se explican a fondo en [Arquitectura hexagonal](<Arquitectura hexagonal.md>) y [Arquitectura limpia](<Arquitectura limpia.md>).
 - **Package by feature** agrupa el código por área de negocio y permite ocultar clases internas.
 - Elige la arquitectura según la **complejidad real** del problema.
 
 ## Referencias
 
 - Mark Richards — Software Architecture Patterns (O'Reilly): <https://www.oreilly.com/library/view/software-architecture-patterns/9781491971437/>
-- Baeldung — Clean Architecture with Spring Boot: <https://www.baeldung.com/spring-boot-clean-architecture>
 - Philipp Hauer — Package by Feature: <https://phauer.com/2020/package-by-feature/>
-- Alistair Cockburn — Hexagonal Architecture: <https://alistair.cockburn.us/hexagonal-architecture/>
 - Spring Modulith: <https://spring.io/projects/spring-modulith>

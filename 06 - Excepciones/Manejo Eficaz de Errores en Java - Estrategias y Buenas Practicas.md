@@ -53,7 +53,7 @@ Las excepciones personalizadas ayudan a distinguir tipos de error específicos c
 - **Excepciones suprimidas en `try-with-resources`:** si el bloque `try` lanza una excepción y, además, falla el `close()` del recurso, la segunda no oculta a la primera: queda guardada y se consulta con `getSuppressed()`. Es una ventaja sobre cerrar recursos a mano en `finally` (que provoca el «ocultamiento» descrito arriba).
 - **`try-with-resources` con variables ya declaradas (Java 9):** `try (lector) { ... }`, si `lector` es *effectively final*.
 - **Variables sin nombre en `catch` (Java 22):** `catch (NumberFormatException _)` deja claro que se ignora la excepción **a propósito**. Úsalo solo cuando ignorarla sea correcto (por ejemplo, devolver un valor por defecto), nunca para ocultar errores.
-- **Resultados como tipos sellados (Java 21):** para errores **esperados** de negocio, una alternativa a las excepciones es devolver un tipo `sealed` (por ejemplo, `sealed interface Resultado permits Exito, Error`) y tratarlo con un `switch` exhaustivo. El compilador obliga a considerar el caso de error.
+- **Resultados como tipos sellados (Java 21):** para errores **esperados** de negocio, una alternativa a las excepciones es devolver un tipo `sealed` (por ejemplo, `sealed interface Resultado permits Exito, Fallo`) y tratarlo con un `switch` exhaustivo. El compilador obliga a considerar el caso de error.
 
 ```java
 sealed interface Resultado permits Exito, Fallo {}

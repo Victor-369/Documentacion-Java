@@ -424,7 +424,7 @@ LocalTime.parse("3:30 PM", dtf);   // 15:30 (acepta un espacio normal)
 
 ### 14.4. Corrección de un error de serialización en Java 25.0.x
 
-Las notas de versión de Java SE 25.0.3 (29 de mayo de 2026) indican que se corrigió una **regresión en la serialización de objetos de `java.time`** (incluido `LocalDate`), revirtiendo el cambio JDK-8334742 (error JDK-8367031). Conviene mantener el JDK en la última actualización de su rama.
+Las notas de versión de Java SE 25.0.1 (octubre de 2025) indican que se corrigió una **regresión en la serialización de objetos de `java.time`** (incluido `LocalDate`), revirtiendo el cambio JDK-8334742 (error JDK-8367031). Conviene mantener el JDK en la última actualización de su rama.
 
 ### 14.5. Contexto de versiones
 

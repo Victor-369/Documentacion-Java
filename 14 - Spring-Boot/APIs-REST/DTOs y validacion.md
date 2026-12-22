@@ -390,7 +390,7 @@ public ClienteResponse crear(CrearClienteRequest peticion) {
     if (repositorio.existsByEmailIgnoreCase(peticion.email())) {
         throw new EmailYaRegistradoException(peticion.email());
     }
-    var cliente = new Cliente(peticion.nombre(), peticion.email().toLowerCase(), peticion.telefono());
+    var cliente = new Cliente(peticion.nombre(), peticion.email().toLowerCase(Locale.ROOT), peticion.telefono());
     return ClienteResponse.desde(repositorio.save(cliente));
 }
 ```
@@ -405,6 +405,7 @@ public ClienteResponse crear(CrearClienteRequest peticion) {
 6. Usa tipos adecuados: `BigDecimal` para dinero, `Instant`/`LocalDate` para fechas, `enum` para valores cerrados.
 7. Escribe **mensajes de error claros** y pensados para quien usa la API.
 8. Mantén el contrato **estable**: añadir campos opcionales no rompe a los clientes; renombrar o eliminar sí.
+9. **Documenta** el contrato con OpenAPI: springdoc lee los DTO y sus anotaciones de validación y los muestra en Swagger UI (ver [OpenAPI y Swagger](<OpenAPI y Swagger.md>)).
 
 ## Resumen
 

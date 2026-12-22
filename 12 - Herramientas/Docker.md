@@ -209,13 +209,13 @@ docker run -e JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75" ...
 ```yaml
 services:
   db:
-    image: postgres:17
+    image: postgres:18
     environment:
       POSTGRES_DB: tienda
       POSTGRES_USER: tienda
       POSTGRES_PASSWORD: tienda
     volumes:
-      - datos-postgres:/var/lib/postgresql/data
+      - datos-postgres:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U tienda -d tienda"]
       interval: 5s
@@ -240,6 +240,7 @@ volumes:
 
 - Dentro de Compose, los servicios se encuentran **por su nombre**: la API se conecta a `db:5432`, no a `localhost`.
 - El **volumen** `datos-postgres` conserva los datos aunque se borre el contenedor.
+- Desde la imagen `postgres:18`, el volumen se monta en **`/var/lib/postgresql`** (los datos van a la subcarpeta `18/docker`). Con la versión 17 o anteriores se montaba en `/var/lib/postgresql/data`; si se usa esa ruta con la 18, los datos **no** quedan en el volumen con nombre.
 - `healthcheck` + `depends_on … service_healthy` hace que la API espere a que PostgreSQL esté **listo**, no solo arrancado.
 
 ```bash

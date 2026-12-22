@@ -465,7 +465,9 @@ assertThat(frodo.getEdad()).as("comprobar la edad de %s", frodo.getNombre())
 Mensaje de error resultante:
 
 ```text
-[comprobar la edad de Frodo] expected:<100> but was:<33>
+[comprobar la edad de Frodo] 
+expected: 100
+ but was: 33
 ```
 
 > ⚠️ **`as()` debe ir ANTES de la aserción.** Si va después, se ignora (porque la aserción fallida corta la cadena).

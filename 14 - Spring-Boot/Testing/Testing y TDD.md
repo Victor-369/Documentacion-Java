@@ -414,7 +414,7 @@ class ClienteIntegracionTest {
 
     @Container
     @ServiceConnection
-    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17");
+    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:18");
 
     @Autowired
     MockMvcTester mvc;
@@ -477,7 +477,7 @@ class PedidoRepositoryTest {
 
     @Container
     @ServiceConnection
-    static MongoDBContainer mongo = new MongoDBContainer("mongo:8");
+    static MongoDBContainer mongo = new MongoDBContainer("mongo:9");
 
     @Autowired
     PedidoRepository repositorio;

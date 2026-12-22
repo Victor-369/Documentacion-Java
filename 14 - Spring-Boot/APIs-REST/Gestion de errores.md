@@ -131,7 +131,7 @@ public final class ReglaDeNegocioException extends ErrorDeNegocio {
 }
 ```
 
-> Las clases `sealed` deben estar en el mismo paquete que sus subclases (o en el mismo módulo). Si prefieres no usarlas, una clase abstracta normal funciona igual.
+> Las clases `sealed` deben estar en el mismo paquete que sus subclases. Solo si usas módulos con nombre (`module-info.java`) basta con que estén en el mismo módulo. Si prefieres no usarlas, una clase abstracta normal funciona igual.
 
 ### Un manejador global
 
@@ -240,6 +240,8 @@ Qué aporta cada parte:
 - El manejador de `Exception` es la **red de seguridad**: registra el error completo y responde con un mensaje genérico.
 
 > Spring busca el `@ExceptionHandler` **más específico**. Una excepción `ConflictoException` la trata `errorDeNegocio`, no `errorInesperado`.
+>
+> **Cuidado con el manejador de `Exception`:** captura todo lo que no trate otro `@ExceptionHandler`, y los `@ExceptionHandler` se aplican antes que la anotación `@ResponseStatus`. Por eso una excepción marcada con `@ResponseStatus` (como la `ProductoNoEncontradoException` del principio) o la `AccessDeniedException` de la seguridad de métodos de Spring Security acabarían respondiendo `500`. Si las usas, dales su propio `@ExceptionHandler` con el código correcto.
 >
 > `HttpStatus.UNPROCESSABLE_CONTENT` es el nombre actual del código 422 según la RFC 9110. En Spring Framework 7 el nombre antiguo, `UNPROCESSABLE_ENTITY`, está marcado como obsoleto.
 >

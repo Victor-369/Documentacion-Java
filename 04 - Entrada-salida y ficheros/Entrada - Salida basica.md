@@ -91,7 +91,7 @@ Si has visto tutoriales antiguos, notarás diferencias. Estas son las más relev
 | `System.console()` no nulo sin terminal y `Console.isTerminal()` | Java 22 | Sección 7 |
 | Clase `java.lang.IO` (`IO.println`, `IO.readln`) y ficheros fuente compactos | Java 25 | Sección 7 |
 
-> ℹ️ **Sobre el tutorial original:** menciona el `SecurityManager` y los *applets*. Ambos están en desuso: el `SecurityManager` está marcado para eliminación desde Java 17 y desactivado de forma permanente desde Java 24, y la API de *applets* está marcada para eliminación en Java 25 (y eliminada en Java 26, JEP 504). Puedes ignorar esas consideraciones.
+> ℹ️ **Sobre el tutorial original:** menciona el `SecurityManager` y los *applets*. Ambos están en desuso: el `SecurityManager` está marcado para eliminación desde Java 17 y desactivado de forma permanente desde Java 24, y la API de *applets* está marcada para eliminación desde Java 17 (JEP 398) y se eliminó en Java 26 (JEP 504). Puedes ignorar esas consideraciones.
 
 ---
 
@@ -995,10 +995,17 @@ try {
 }
 ```
 
-#### Métodos encadenados y varargs
+#### Varargs
+
+Varios métodos de `Files` reciben sus opciones mediante **varargs**, así que puedes pasar cero, una o varias:
+
+```java
+Files.copy(origen, destino, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.COPY_ATTRIBUTES);
+Files.newOutputStream(ruta, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+```
 
 En Java, varargs (argumentos variables) permiten que un método reciba cero o más valores del mismo tipo. Se escriben con `...` y, dentro del método, se pueden usar como un array.
-```Java
+```java
 static int sumar(int... numeros) {
     int total = 0;
     for (int numero : numeros) {
@@ -1014,7 +1021,7 @@ sumar();           // 0
 ```
 
 Otro ejemplo para saludar a varias personas:
-```Java
+```java
 static void saludar(String... nombres) {
     for (String nombre : nombres) {
         System.out.println("¡Hola, " + nombre + "!");
@@ -1030,7 +1037,15 @@ Un método solo puede tener un parámetro varargs, y *debe ser el último*. Por 
 
 Una operación **atómica** se realiza completa o no se realiza: nadie verá un estado intermedio. Algunas, como `Files.move` con `ATOMIC_MOVE`, lo garantizan (si el sistema lo soporta).
 
-#### Encadenamiento de métodos y enlaces
+#### Encadenamiento de métodos
+
+Muchos métodos de NIO.2 devuelven un objeto sobre el que se puede seguir llamando a otros métodos, así que se pueden encadenar en una sola expresión:
+
+```java
+String texto = Path.of("informes", "enero.txt").toAbsolutePath().normalize().toString();
+```
+
+#### Enlaces simbólicos
 
 Por defecto, la mayoría de métodos **siguen** los enlaces simbólicos. Para evitarlo se pasa `LinkOption.NOFOLLOW_LINKS`.
 

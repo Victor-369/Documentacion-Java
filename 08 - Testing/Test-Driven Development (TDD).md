@@ -478,7 +478,7 @@ Ejecutamos: todo **verde**. ✅
 
 #### 🔵 Refactor
 
-Cambiamos el mensaje de error por una constante más legible y dejamos el código final. Este es el resultado tras todas las iteraciones:
+Dejamos un mensaje de error más claro y el código final. Este es el resultado tras todas las iteraciones:
 
 ```java
 package es.ejemplo.tdd;

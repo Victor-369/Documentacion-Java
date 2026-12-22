@@ -37,7 +37,7 @@ Un pedido en MongoDB puede guardarse como **un único documento**, con sus líne
     { "producto": "Teclado", "cantidad": 1, "precioUnitario": 59.90 },
     { "producto": "Ratón",   "cantidad": 2, "precioUnitario": 24.50 }
   ],
-  "creadoEn": { "$date": "2026-11-22T10:30:00Z" }
+  "creado_en": { "$date": "2026-11-22T10:30:00Z" }
 }
 ```
 
@@ -65,7 +65,7 @@ Un pedido en MongoDB puede guardarse como **un único documento**, con sus líne
 ```yaml
 services:
   mongodb:
-    image: mongo:8
+    image: mongo:9
     ports:
       - "27017:27017"
     environment:

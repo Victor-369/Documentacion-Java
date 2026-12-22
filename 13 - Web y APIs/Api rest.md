@@ -283,7 +283,7 @@ En la práctica, la mayoría de APIs se quedan en el **nivel 2**, que ya aporta 
 7. **Versiona** la API desde el principio.
 8. Usa siempre **HTTPS**.
 9. **No expongas detalles internos** (trazas de error, nombres de tablas, contraseñas…) en las respuestas.
-10. **Documenta** la API. El estándar más usado es **OpenAPI** (antes conocido como Swagger).
+10. **Documenta** la API. El estándar más usado es **OpenAPI** (antes conocido como Swagger); ver [OpenAPI y Swagger](<../14 - Spring-Boot/APIs-REST/OpenAPI y Swagger.md>).
 11. Sé **coherente**: mismos nombres de campos, mismo formato de fechas (ISO 8601: `2026-11-22T10:30:00Z`), mismo estilo en todos los recursos.
 
 ## Ejemplo completo de diseño
@@ -672,6 +672,7 @@ Este controlador es intencionadamente mínimo para centrarse en los *endpoints*.
 | Devolver errores con formato *Problem Details* (`ProblemDetail`) | [Gestión de errores](<../14 - Spring-Boot/APIs-REST/Gestion de errores.md>) |
 | Guardar los datos en una base de datos | [Spring Data JPA](<../14 - Spring-Boot/Persistencia/Spring data jpa.md>) |
 | Probar los *endpoints* automáticamente | [Testing y TDD](<../14 - Spring-Boot/Testing/Testing y TDD.md>) |
+| Documentar la API y probarla desde el navegador con Swagger UI | [OpenAPI y Swagger](<../14 - Spring-Boot/APIs-REST/OpenAPI y Swagger.md>) |
 
 ## Referencias
 

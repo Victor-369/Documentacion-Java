@@ -33,6 +33,7 @@ Repositorio de documentación, apuntes, ejemplos y guías sobre **Java**, creado
   - [Web, HTTP y APIs REST](#-web-http-y-apis-rest)
   - [Spring y Spring Boot](#-spring-y-spring-boot)
   - [Arquitectura de aplicaciones](#️-arquitectura-de-aplicaciones)
+  - [Diseño guiado por el dominio (DDD)](#-diseño-guiado-por-el-dominio-ddd)
 - [Documentación en desarrollo](#-documentación-en-desarrollo)
 - [Objetivos del proyecto](#-objetivos-del-proyecto)
 - [Estructura actual](#️-estructura-actual)
@@ -140,8 +141,8 @@ Actualmente, el repositorio cuenta con documentación sobre diferentes conceptos
 
 | Documento | Qué encontrarás |
 | --- | --- |
-| [BBDD: tipos de datos](<10 - Bases de datos/SQL/BBDD - Tipos de datos.md>) | Tipos de datos de MySQL (estado en 2026: 9.7 LTS, 8.4 LTS y fin de vida de 8.0): numéricos, cadena (`CHAR`, `VARCHAR`, `BLOB`, `TEXT`, `ENUM`, `SET`, `VECTOR`), fecha y hora, atributos de columna, guía rápida de elección, correcciones respecto al artículo original y fuentes. |
-| [Entidad-Relación: diagrama](<10 - Bases de datos/SQL/Entidad - Relacion - Diagrama.md>) | Diagrama Entidad-Relación: entidades, relaciones y atributos, cardinalidad, notaciones de Chen y *Crow's Foot*, creación paso a paso, buenas prácticas, comparación con UML, preguntas frecuentes y paso del diagrama a tablas MySQL. |
+| [PostgreSQL: tipos de datos](<10 - Bases de datos/SQL/PostgreSQL - Tipos de datos.md>) | Tipos de datos de PostgreSQL 18: numéricos (enteros, columnas identidad, `numeric`, coma flotante), caracteres (`varchar`, `char`, `text`), `bytea`, fecha y hora (`timestamptz`, `interval`), `boolean`, enumerados, `uuid` (`uuidv7()`), `jsonb`, arrays, restricciones de columna, guía rápida de elección y enlaces a la documentación oficial. |
+| [Entidad-Relación: diagrama](<10 - Bases de datos/SQL/Entidad - Relacion - Diagrama.md>) | Diagrama Entidad-Relación: entidades, relaciones y atributos, cardinalidad, notaciones de Chen y *Crow's Foot*, creación paso a paso, buenas prácticas, comparación con UML, preguntas frecuentes y paso del diagrama a tablas PostgreSQL. |
 | [Entidad-Relación: PlantUML](<10 - Bases de datos/SQL/Entidad - Relacion - PlantUML.md>) | Guía para dibujar diagramas E/R como código con PlantUML: instalación y herramientas, entidades, clases y enums, cardinalidad en notación pata de gallo, relaciones de diagrama de clases, casos típicos (1:1, 1:N, N:M, reflexiva, jerarquía, ternaria), notación de Chen, paquetes y notas, estilos y temas, macros del preprocesador, ejemplo completo de tienda online con su SQL, buenas prácticas, errores frecuentes y chuleta. |
 | [NoSQL y diferencias con SQL](<10 - Bases de datos/NoSQL/Diferencias entre nosql y sql.md>) | Qué es NoSQL y sus tipos (documentales, clave-valor, columnas anchas, grafos y multimodelo), breve historia, características, ACID frente a BASE y teorema CAP, ejemplo relacional frente a documental, diferencias entre RDBMS y NoSQL, equivalencias de conceptos y consultas SQL ↔ MongoDB (MQL), cuándo elegir cada opción, mitos habituales y preguntas frecuentes (revisado para MongoDB 9.0). |
 | [MongoDB: modelado de datos y diseño](<10 - Bases de datos/NoSQL/MongoDB - modelado de datos y diseno.md>) | Modelado de datos en MongoDB: vocabulario básico (embeber, referenciar, cardinalidad…), diferencias con el diseño relacional con ejemplos SQL ↔ MongoDB, proceso de diseño del esquema en 4 pasos, relaciones (1:1, 1:pocos, 1:N, N:M y `$lookup`), embeber o referenciar, duplicación y coherencia, validación de esquemas, índices, atomicidad y *sharding*, patrones de diseño explicados como problema → solución (*Computed*, *Bucket*, *Outlier*, *Subset*, *Extended Reference*, versionado…), antipatrones, estructuras de árbol, ejemplo de tienda en línea y lista de comprobación. |
@@ -179,6 +180,7 @@ Actualmente, el repositorio cuenta con documentación sobre diferentes conceptos
 | [IoC e inyección de dependencias](<14 - Spring-Boot/Fundamentos/IoC e inyeccion de dependencias.md>) | El concepto central de Spring: el problema de las clases que crean sus dependencias, inyección de dependencias e Inversión de Control, el contenedor IoC y los *beans*, el arranque paso a paso, cómo declararlos e inyectarlos (también en métodos `@Bean`), varias implementaciones de una interfaz (`@Primary`, `@Qualifier`, `@Profile`), ámbitos (*scopes*), ciclo de vida, dependencias circulares y errores comunes. |
 | [DTOs y validación](<14 - Spring-Boot/APIs-REST/DTOs y validacion.md>)                               | El patrón DTO y por qué no exponer entidades, diseño de DTO con `record`, conversión entidad ↔ DTO (*mapping*), respuestas paginadas; validación con Bean Validation, restricciones personalizadas, grupos de validación, validación de negocio en el servicio y buenas prácticas de diseño de entrada/salida. |
 | [Gestión profesional de errores](<14 - Spring-Boot/APIs-REST/Gestion de errores.md>)                 | Formato estándar *Problem Details* (RFC 9457) y `ProblemDetail`, herramientas de Spring (`@RestControllerAdvice`, `@ExceptionHandler`…), diseño recomendado, qué código de estado usar, errores de la base de datos, *logging* de errores y buenas prácticas.                                                  |
+| [OpenAPI y Swagger](<14 - Spring-Boot/APIs-REST/OpenAPI y Swagger.md>) | Documentar una API REST: qué es la especificación OpenAPI y su diferencia con Swagger, anatomía de un documento OpenAPI, Swagger UI, *code-first* frente a *contract-first*, springdoc-openapi 3 con Spring Boot 4 (versiones compatibles, dependencia y direcciones), ejemplo completo con `@Tag`, `@Operation`, `@ApiResponse`, `@Parameter` y `@Schema`, validación reflejada en la documentación, configuración, grupos, seguridad con token, errores con `ProblemDetail`, buenas prácticas y errores frecuentes. |
 | [Spring Data](<14 - Spring-Boot/Persistencia/Spring data.md>)                                        | Spring Data como motor para unificar el acceso a datos: repositorios declarados como interfaces, jerarquía de interfaces, métodos CRUD, consultas derivadas del nombre del método, tipos de retorno, paginación y ordenación, proyecciones y mención a Spring Data REST.                                       |
 | [Spring Data JPA](<14 - Spring-Boot/Persistencia/Spring data jpa.md>)                                | Persistencia relacional: conceptos previos (ORM, JPA, Hibernate), dependencias, conexión a PostgreSQL con Docker, primera entidad, creación del esquema, repositorios, `@Query`, transacciones, auditoría, concurrencia optimista con `@Version`, paginación y buenas prácticas.                               |
 | [Relaciones y modelado](<14 - Spring-Boot/Persistencia/Relaciones y modelado.md>)                    | Relaciones en JPA (`@ManyToOne`, `@OneToMany`, `@OneToOne`, `@ManyToMany`), carga `EAGER` y `LAZY`, el problema N+1, `cascade`, `equals`/`hashCode` en entidades y por qué usar DTOs; documentos embebidos en MongoDB y comparativa JPA frente a MongoDB.                                                      |
@@ -190,14 +192,29 @@ Actualmente, el repositorio cuenta con documentación sobre diferentes conceptos
 | Documento | Qué encontrarás |
 | --- | --- |
 | [Arquitectura por capas](<15 - Arquitectura/Arquitectura por capas.md>) | Controller – Service – Repository: por qué organizar en capas, responsabilidad de cada capa, reglas de dependencia, entidades y DTOs, un recorrido completo paso a paso, gestión de errores entre capas, organización de paquetes, ventajas y errores frecuentes. |
-| [Arquitectura avanzada en Spring Boot](<15 - Arquitectura/Arquitectura avanzada.md>) | Qué es la arquitectura de software, patrones de arquitectura, capas en profundidad, arquitectura limpia y hexagonal (puertos y adaptadores) con un ejemplo en Spring Boot, *package by feature* y los principios de diseño que lo sustentan. |
+| [Arquitectura avanzada en Spring Boot](<15 - Arquitectura/Arquitectura avanzada.md>) | Qué es la arquitectura de software, patrones de arquitectura, capas en profundidad (capas cerradas y abiertas, antipatrón sumidero), introducción a las arquitecturas limpia y hexagonal, *package by feature* y los principios de diseño que lo sustentan. |
+| [Arquitectura hexagonal](<15 - Arquitectura/Arquitectura hexagonal.md>) | Puertos y adaptadores según Alistair Cockburn: el problema que resuelve, dentro y fuera, lado conductor y conducido, por qué un hexágono, ejemplo en Java puro con varios adaptadores, regla de dependencia e inversión de dependencias, desarrollo por etapas, ejemplo completo con Spring Boot, pruebas con adaptadores en memoria, reglas vigiladas con ArchUnit y relación con otras arquitecturas. |
+| [Arquitectura limpia](<15 - Arquitectura/Arquitectura limpia.md>) | *Clean Architecture* de Robert C. Martin: interactores y estructuras de datos simples, los cuatro círculos (entidades, casos de uso, adaptadores de interfaz y *frameworks*), la regla de dependencia, cómo cruzar las fronteras con puertos de entrada y salida, ejemplo completo en Java puro con controlador y presentador, *Screaming Architecture*, aplicación en Spring Boot y equivalencias con la arquitectura hexagonal. |
 | [Microservicios](<15 - Arquitectura/Microservicios.md>) | Del monolito a los microservicios: características, principios de diseño, beneficios, inconvenientes y retos, comparativa monolito frente a microservicios, piezas habituales (API Gateway, descubrimiento de servicios, *circuit breaker*…) y su relación con Spring. |
+
+### 🧭 Diseño guiado por el dominio (DDD)
+
+| Documento | Qué encontrarás |
+| --- | --- |
+| [Diseño guiado por el dominio (DDD)](<16 - Diseno guiado por el dominio/Diseno guiado por el dominio (DDD).md>) | Visión general: qué es el dominio, lenguaje ubicuo, diseño estratégico (subdominios, contextos delimitados, mapa de contextos y capa anticorrupción), las piezas del diseño táctico, la clasificación de Evans, un primer ejemplo completo, relación con la arquitectura y cuándo merece la pena. |
+| [Modelo de dominio anémico y rico](<16 - Diseno guiado por el dominio/Modelo de dominio anemico y rico.md>) | Qué es la lógica de dominio, guion de transacción frente a modelo de dominio, el antipatrón del modelo anémico con un ejemplo que se salta las reglas, el mismo ejemplo con un modelo rico, servicios de aplicación delgados, cómo pasar de uno a otro, modelo rico con JPA y cuándo es aceptable un modelo anémico. |
+| [Entidades y objetos de valor](<16 - Diseno guiado por el dominio/Entidades y objetos de valor.md>) | Identidad frente a valor, el problema de los alias, objetos de valor con *records* (`Dinero`, `Email`, `RangoDeFechas`), trampas de la igualdad (`BigDecimal`, listas y arrays), entidades con igualdad por identificador, cómo decidir, obsesión por los primitivos y cómo guardarlos con JPA y MongoDB. |
+| [Modelo de dominio siempre válido](<16 - Diseno guiado por el dominio/Modelo de dominio siempre valido.md>) | Invariantes, validar «cuando haga falta» frente a «siempre válido», dos líneas de defensa, excepción o resultado (`sealed` + *records*), el patrón «¿puedo?» y «hazlo», tipos que sustituyen a comprobaciones, códigos de error frente a textos, datos antiguos y formularios a medias, y constructores flexibles de Java 25. |
+| [Agregados](<16 - Diseno guiado por el dominio/Agregados.md>) | Qué es un agregado y su raíz, ejemplo completo de pedido con líneas y reglas, las cuatro reglas de diseño de Vaughn Vernon, referencias por identificador, un repositorio por agregado, transacciones y bloqueo optimista, agregados con JPA, MongoDB y Spring Data JDBC, y cómo decidir su tamaño. |
+| [Servicios de dominio](<16 - Diseno guiado por el dominio/Servicios de dominio.md>) | Operaciones que no pertenecen a ninguna entidad, señales para crear un servicio, ejemplos de transferencia y de cálculo de precios, servicios de dominio, de aplicación y de infraestructura, interfaces definidas por el dominio, registro en Spring y el riesgo de volver al modelo anémico. |
+| [Eventos de dominio](<16 - Diseno guiado por el dominio/Eventos de dominio.md>) | Qué es un evento de dominio, nombre y contenido, momento en que ocurrió y en que se registró, ejemplo completo en Java puro (agregado que registra eventos, publicador y manejadores), eventos con Spring (`ApplicationEventPublisher`, `@TransactionalEventListener`, `AbstractAggregateRoot`, Spring Modulith), eventos de integración, patrón *outbox* y *Event Sourcing*. |
+| [Aislamiento del modelo de dominio](<16 - Diseno guiado por el dominio/Aislamiento del modelo de dominio.md>) | Qué significa que el modelo esté aislado, la prueba del dibujo, la regla de clausura, ejemplo de un modelo con fugas y su versión aislada, fugas habituales (repositorios, APIs, reloj, librerías externas), quién puede hablar con el exterior, núcleo puro y capa exterior, y cuándo no compensa el aislamiento total. |
 
 ---
 
 ## 🚧 Documentación en desarrollo
 
-Este repositorio está pensado para **crecer progresivamente**. Actualmente se han añadido temas de Java, bases de datos, Spring Boot, arquitectura y Docker, pero el objetivo es continuar ampliando la documentación con nuevos contenidos, ejemplos y explicaciones.
+Este repositorio está pensado para **crecer progresivamente**. Actualmente se han añadido temas de Java, bases de datos, Spring Boot, documentación de APIs, arquitectura, diseño guiado por el dominio y Docker, pero el objetivo es continuar ampliando la documentación con nuevos contenidos, ejemplos y explicaciones.
 
 **Estado de los temas previstos:**
 
@@ -233,7 +250,7 @@ Este repositorio está pensado para **crecer progresivamente**. Actualmente se h
 - [ ] Concurrencia, hilos y sincronización
 - [x] Mockito
 - [ ] Maven y Gradle
-- [x] Bases de datos: tipos de datos MySQL y diagramas Entidad-Relación (incluido PlantUML)
+- [x] Bases de datos: tipos de datos PostgreSQL y diagramas Entidad-Relación (incluido PlantUML)
 - [x] Bases de datos NoSQL: diferencias con SQL y MongoDB (modelado de datos y tutoriales)
 - [ ] JDBC y acceso a bases de datos desde Java
 - [x] Calistenia de objetos (*Object Calisthenics*)
@@ -246,9 +263,11 @@ Este repositorio está pensado para **crecer progresivamente**. Actualmente se h
 - [x] JSON con Jackson
 - [x] Spring y Spring Boot (IoC e inyección de dependencias)
 - [x] DTOs, validación y gestión de errores en APIs REST
+- [x] Documentación de APIs con OpenAPI, Swagger UI y springdoc-openapi
 - [x] Persistencia con Spring Data (JPA y MongoDB) y relaciones entre entidades
 - [x] Testing con Spring Boot (Mockito, *test slices* y Testcontainers)
-- [x] Arquitectura de aplicaciones (por capas, limpia y hexagonal, microservicios)
+- [x] Arquitectura de aplicaciones (por capas, limpia, hexagonal y microservicios)
+- [x] Diseño guiado por el dominio (modelo anémico y rico, entidades y objetos de valor, modelo siempre válido, agregados, servicios y eventos de dominio, aislamiento del modelo)
 - [x] Docker y Docker Compose
 - [ ] Spring Security
 - [ ] Otros conceptos relacionados con el ecosistema Java
@@ -331,9 +350,9 @@ Documentacion-Java/
 │   │   ├── MongoDB - modelado de datos y diseno.md
 │   │   └── MongoDB - tutoriales.md
 │   └── SQL/
-│       ├── BBDD - Tipos de datos.md
 │       ├── Entidad - Relacion - Diagrama.md
-│       └── Entidad - Relacion - PlantUML.md
+│       ├── Entidad - Relacion - PlantUML.md
+│       └── PostgreSQL - Tipos de datos.md
 ├── 11 - Seguridad/
 │   ├── Arquitectura criptografica.md
 │   └── Guia de seguridad.md
@@ -349,7 +368,8 @@ Documentacion-Java/
 ├── 14 - Spring-Boot/
 │   ├── APIs-REST/
 │   │   ├── DTOs y validacion.md
-│   │   └── Gestion de errores.md
+│   │   ├── Gestion de errores.md
+│   │   └── OpenAPI y Swagger.md
 │   ├── Fundamentos/
 │   │   ├── IoC e inyeccion de dependencias.md
 │   │   └── Spring y Spring-Boot.md
@@ -362,8 +382,19 @@ Documentacion-Java/
 │       └── Testing y TDD.md
 ├── 15 - Arquitectura/
 │   ├── Arquitectura avanzada.md
+│   ├── Arquitectura hexagonal.md
+│   ├── Arquitectura limpia.md
 │   ├── Arquitectura por capas.md
 │   └── Microservicios.md
+├── 16 - Diseno guiado por el dominio/
+│   ├── Agregados.md
+│   ├── Aislamiento del modelo de dominio.md
+│   ├── Diseno guiado por el dominio (DDD).md
+│   ├── Entidades y objetos de valor.md
+│   ├── Eventos de dominio.md
+│   ├── Modelo de dominio anemico y rico.md
+│   ├── Modelo de dominio siempre valido.md
+│   └── Servicios de dominio.md
 ├── Glosario.md
 ├── LICENSE
 └── README.md
@@ -438,7 +469,7 @@ Actualmente, el repositorio contiene documentación relacionada con:
 - 🏋️ Diseño orientado a objetos (calistenia de objetos, principios SOLID, DRY, KISS y *Tell, Don't Ask*, cohesión y acoplamiento con Java 25)
 - 🧱 Patrones de diseño GoF (creacionales, estructurales y de comportamiento con Java 25+)
 - 🧬 Anotaciones y *Reflection* (metaprogramación en Java)
-- 🗄️ Bases de datos relacionales (tipos de datos de MySQL y diagramas Entidad-Relación)
+- 🗄️ Bases de datos relacionales (tipos de datos de PostgreSQL y diagramas Entidad-Relación)
 - 🍃 Bases de datos NoSQL y MongoDB (diferencias con SQL, modelado de datos, `mongosh`, CRUD, índices y agregación)
 - 📐 PlantUML (diagramas Entidad-Relación como código)
 - 🔐 Seguridad y criptografía en Java (JCA/JCE)
@@ -450,10 +481,12 @@ Actualmente, el repositorio contiene documentación relacionada con:
 - 🌿 Git y GitHub (convención de *commits* con Conventional Commits, de nombres de ramas con Conventional Branch y flujo de trabajo en equipo con *Pull Requests*, *rebase* y protección de ramas)
 - 📦 Maven y 🐘 Gradle (configuración de dependencias dentro de las guías de JUnit, AssertJ, Mockito, TDD y Log4j)
 - 🌐 HTTP, APIs REST y JSON con Jackson 3
+- 📘 OpenAPI 3.1, Swagger UI y springdoc-openapi 3 (documentación de APIs)
 - 🌱 Spring Framework 7 y Spring Boot 4 (IoC, inyección de dependencias, Bean Validation y *Problem Details*)
 - 🗃️ Spring Data JPA (Hibernate, PostgreSQL) y Spring Data MongoDB
 - 🧫 Testing en Spring Boot (`@WebMvcTest`, `@DataJpaTest`, `@DataMongoTest` y Testcontainers)
-- 🏗️ Arquitectura de aplicaciones (por capas, limpia, hexagonal y microservicios)
+- 🏗️ Arquitectura de aplicaciones (por capas, limpia, hexagonal y microservicios; reglas vigiladas con ArchUnit)
+- 🧭 Diseño guiado por el dominio (DDD): entidades, objetos de valor, agregados, servicios y eventos de dominio
 - 🐳 Docker, *multi-stage build* y Docker Compose
 
 Esta lista también se irá ampliando a medida que se incorporen nuevos temas.
@@ -496,15 +529,16 @@ No es necesario seguir un orden concreto, ya que cada documento está pensado pa
 16. [Log4J: gestión de registros](<09 - Logging/Log4J - Gestion de Registros.md>) y [Log4J: guía](<09 - Logging/Log4J - Guia.md>): registro de información (primero los conceptos y después la práctica).
 17. [Guía de seguridad](<11 - Seguridad/Guia de seguridad.md>) y [Arquitectura criptográfica](<11 - Seguridad/Arquitectura criptografica.md>): seguridad y criptografía.
 18. [Conventional Commits](<12 - Herramientas/Conventional Commits.md>) y [Conventional Branch](<12 - Herramientas/Conventional Branch.md>): buenas prácticas con Git (mensajes de *commit* y nombres de ramas). Después, el [Protocolo de actuación en Git](<12 - Herramientas/Protocolo de actuacion en Git.md>) para trabajar en pareja con ramas y *Pull Requests*.
-19. [BBDD: tipos de datos](<10 - Bases de datos/SQL/BBDD - Tipos de datos.md>), [Entidad-Relación: diagrama](<10 - Bases de datos/SQL/Entidad - Relacion - Diagrama.md>) y [Entidad-Relación: PlantUML](<10 - Bases de datos/SQL/Entidad - Relacion - PlantUML.md>): diseño y modelado de bases de datos relacionales.
+19. [PostgreSQL: tipos de datos](<10 - Bases de datos/SQL/PostgreSQL - Tipos de datos.md>), [Entidad-Relación: diagrama](<10 - Bases de datos/SQL/Entidad - Relacion - Diagrama.md>) y [Entidad-Relación: PlantUML](<10 - Bases de datos/SQL/Entidad - Relacion - PlantUML.md>): diseño y modelado de bases de datos relacionales.
 20. [NoSQL y diferencias con SQL](<10 - Bases de datos/NoSQL/Diferencias entre nosql y sql.md>), [MongoDB: modelado de datos y diseño](<10 - Bases de datos/NoSQL/MongoDB - modelado de datos y diseno.md>) y [MongoDB: tutoriales](<10 - Bases de datos/NoSQL/MongoDB - tutoriales.md>): bases de datos NoSQL con MongoDB (conviene leerlas en este orden).
 21. [Protocolo HTTP](<13 - Web y APIs/Protocolo http.md>), [API REST](<13 - Web y APIs/Api rest.md>) y [Jackson y JSON](<13 - Web y APIs/Jackson y json.md>): fundamentos de la web y de las APIs antes de entrar en Spring.
 22. [Spring y Spring Boot](<14 - Spring-Boot/Fundamentos/Spring y Spring-Boot.md>) e [IoC e inyección de dependencias](<14 - Spring-Boot/Fundamentos/IoC e inyeccion de dependencias.md>): primeros pasos con el *framework* y su concepto central.
-23. [Arquitectura por capas](<15 - Arquitectura/Arquitectura por capas.md>), [DTOs y validación](<14 - Spring-Boot/APIs-REST/DTOs y validacion.md>) y [Gestión profesional de errores](<14 - Spring-Boot/APIs-REST/Gestion de errores.md>): construir una API REST bien organizada.
+23. [Arquitectura por capas](<15 - Arquitectura/Arquitectura por capas.md>), [DTOs y validación](<14 - Spring-Boot/APIs-REST/DTOs y validacion.md>), [Gestión profesional de errores](<14 - Spring-Boot/APIs-REST/Gestion de errores.md>) y [OpenAPI y Swagger](<14 - Spring-Boot/APIs-REST/OpenAPI y Swagger.md>): construir y documentar una API REST bien organizada.
 24. [Spring Data](<14 - Spring-Boot/Persistencia/Spring data.md>), [Spring Data JPA](<14 - Spring-Boot/Persistencia/Spring data jpa.md>), [Relaciones y modelado](<14 - Spring-Boot/Persistencia/Relaciones y modelado.md>) y [Spring Data MongoDB](<14 - Spring-Boot/Persistencia/Spring data mongodb.md>): persistencia relacional y NoSQL.
 25. [Testing con Spring Boot y TDD](<14 - Spring-Boot/Testing/Testing y TDD.md>): probar cada capa de la aplicación.
 26. [Docker](<12 - Herramientas/Docker.md>): empaquetar y ejecutar la aplicación junto con su base de datos.
-27. [Arquitectura avanzada](<15 - Arquitectura/Arquitectura avanzada.md>) y [Microservicios](<15 - Arquitectura/Microservicios.md>): arquitectura limpia, hexagonal y sistemas distribuidos.
+27. [Diseño guiado por el dominio (DDD)](<16 - Diseno guiado por el dominio/Diseno guiado por el dominio (DDD).md>) y el resto de documentos de su carpeta, en el orden que propone: modelar el negocio con entidades, objetos de valor, agregados, servicios y eventos de dominio.
+28. [Arquitectura avanzada](<15 - Arquitectura/Arquitectura avanzada.md>), [Arquitectura hexagonal](<15 - Arquitectura/Arquitectura hexagonal.md>), [Arquitectura limpia](<15 - Arquitectura/Arquitectura limpia.md>) y [Microservicios](<15 - Arquitectura/Microservicios.md>): proteger el dominio de los detalles técnicos y sistemas distribuidos.
 
 > 📖 Si te encuentras con un término desconocido, consulta el [Glosario general](<Glosario.md>).
 

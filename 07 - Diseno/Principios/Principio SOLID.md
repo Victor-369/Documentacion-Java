@@ -57,7 +57,7 @@ Estos términos aparecen continuamente en la guía. Si ya los conoces, puedes sa
 | **Composición** | Una clase **tiene** otro objeto como campo y lo usa, en lugar de heredar de él. | `class Coche { private final Motor motor; }` |
 | **Polimorfismo** | Una misma variable de un tipo (por ejemplo, una interfaz) puede contener objetos de clases distintas, y cada uno responde a su manera. | `Notificador n = new EmailNotificador();` y luego `n = new SmsNotificador();` |
 | **Dependencia** | La clase A **depende** de la clase B si A usa B: si B cambia, A puede verse afectada. | Si `Pedido` llama a `Impresora`, `Pedido` depende de `Impresora`. |
-| **Acoplamiento** | Cuánto depende una clase de otras. **Alto acoplamiento = malo**: cambiar una obliga a cambiar las otras. | Una clase que hace `new MySqlConexion()` está muy acoplada a MySQL. |
+| **Acoplamiento** | Cuánto depende una clase de otras. **Alto acoplamiento = malo**: cambiar una obliga a cambiar las otras. | Una clase que hace `new PostgresConexion()` está muy acoplada a PostgreSQL. |
 | **Cohesión** | Cuánto tienen que ver entre sí las cosas que hay dentro de una clase. **Alta cohesión = bueno**: todo lo que contiene trata del mismo tema. | Una clase `Calculadora` con `sumar` y `restar` es cohesiva; si además envía correos, no. |
 | **Inyección de dependencias** | En lugar de que una clase cree sus dependencias con `new`, **se las pasan desde fuera** (normalmente por el constructor). | `new ServicioPedidos(new RepositorioPedidosJdbc())` |
 | **Doble de prueba** | Una implementación **falsa o simplificada** que se usa en los tests en lugar de la real (por ejemplo, un repositorio en memoria en vez de una base de datos). | `class RepositorioFalso implements Repositorio { ... }` |
@@ -605,7 +605,7 @@ oficina.eco();
 Sin DIP, la flecha de dependencia va del negocio al detalle técnico. Lo importante (el negocio) depende de lo que cambia (la tecnología):
 
 ```text
-ServicioPedidos ──▶ RepositorioMySql
+ServicioPedidos ──▶ RepositorioPostgres
 ```
 
 Con DIP, el negocio **define** la interfaz que necesita y el detalle técnico la **implementa**. La flecha que salía del detalle técnico ahora **apunta hacia** la abstracción: la dependencia se ha **invertido**.
@@ -732,7 +732,7 @@ static String describir(Figura figura) {
 - **Confundir SRP con «un método por clase».** Una responsabilidad puede necesitar varios métodos.
 - **Usar herencia para todo al aplicar OCP.** Las interfaces y la composición suelen ser más flexibles.
 - **Pensar que «es un» en el mundo real implica herencia correcta** (el problema del cuadrado y el rectángulo).
-- **Crear interfaces que reflejan la implementación** (por ejemplo, una interfaz `RepositorioMySql` con métodos específicos de MySQL) en lugar de las necesidades de quien las usa (`RepositorioPedidos` con `guardar` y `buscarPorId`).
+- **Crear interfaces que reflejan la implementación** (por ejemplo, una interfaz `RepositorioPostgres` con métodos específicos de PostgreSQL) en lugar de las necesidades de quien las usa (`RepositorioPedidos` con `guardar` y `buscarPorId`).
 - **Confundir DIP con usar un framework.** Spring automatiza la inyección de dependencias, pero el principio se aplica igual sin él.
 
 ## 12. Tabla resumen

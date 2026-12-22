@@ -197,7 +197,7 @@ También llamada notación IE. Es la más común en herramientas modernas y dest
 
 ---
 
-## 9. Ampliación: del diagrama ER a tablas MySQL
+## 9. Ampliación: del diagrama ER a tablas PostgreSQL
 
 > Esta sección es una **adición propia** que no figura en el artículo de Guru99, salvo donde se indica. Aplica reglas estándar de paso de modelo conceptual a relacional.
 
@@ -219,29 +219,29 @@ Un profesor imparte un solo curso (1:1 entre `professor` y `course`) y un estudi
 
 ```sql
 CREATE TABLE student (
-  student_id   INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  student_name VARCHAR(100) NOT NULL,
+  student_id   bigint GENERATED ALWAYS AS IDENTITY,
+  student_name varchar(100) NOT NULL,
   PRIMARY KEY (student_id)
 );
 
 CREATE TABLE professor (
-  employee_id    INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  professor_name VARCHAR(100) NOT NULL,
+  employee_id    bigint GENERATED ALWAYS AS IDENTITY,
+  professor_name varchar(100) NOT NULL,
   PRIMARY KEY (employee_id)
 );
 
 CREATE TABLE course (
-  course_id   INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  course_name VARCHAR(100) NOT NULL,
-  employee_id INT UNSIGNED NOT NULL,
+  course_id   bigint GENERATED ALWAYS AS IDENTITY,
+  course_name varchar(100) NOT NULL,
+  employee_id bigint NOT NULL,
   PRIMARY KEY (course_id),
-  UNIQUE KEY uq_course_professor (employee_id),
+  CONSTRAINT uq_course_professor UNIQUE (employee_id),
   FOREIGN KEY (employee_id) REFERENCES professor (employee_id)
 );
 
 CREATE TABLE enrollment (
-  student_id INT UNSIGNED NOT NULL,
-  course_id  INT UNSIGNED NOT NULL,
+  student_id bigint NOT NULL,
+  course_id  bigint NOT NULL,
   PRIMARY KEY (student_id, course_id),
   FOREIGN KEY (student_id) REFERENCES student (student_id),
   FOREIGN KEY (course_id)  REFERENCES course (course_id)
@@ -252,7 +252,8 @@ Notas sobre el ejemplo:
 
 - La restricción `UNIQUE` sobre `course.employee_id` es lo que impone que un profesor imparta como máximo un curso.
 - La regla "un estudiante debe tener al menos un curso" (participación obligatoria) **no** queda garantizada solo con este esquema; habría que controlarla en la aplicación o con otros mecanismos.
-- Los tipos de datos elegidos (`INT UNSIGNED`, `VARCHAR`) se explican en el resumen de tipos de datos MySQL.
+- `GENERATED ALWAYS AS IDENTITY` hace que PostgreSQL asigne el identificador automáticamente. Las columnas que lo referencian (`course.employee_id`, `enrollment.*`) son `bigint` normales.
+- Los tipos de datos elegidos (`bigint`, `varchar`) se explican en el [resumen de tipos de datos de PostgreSQL](<PostgreSQL - Tipos de datos.md>).
 
 ---
 

@@ -19,6 +19,13 @@ La descripción debe ser breve y explicar **qué cambio se hizo**.
 - `test`: añadir o modificar pruebas.
 - `chore`: tareas de mantenimiento o configuración.
 
+La especificación de Conventional Commits solo fija `feat` y `fix`; el resto son convenciones muy extendidas. Otros tipos habituales son `build` (sistema de construcción y dependencias), `ci` (integración continua) y `perf` (mejoras de rendimiento).
+
+### Ámbito y cambios incompatibles
+
+- Entre paréntesis se puede indicar el **ámbito** (*scope*), la parte del proyecto afectada: `build(logging): añadir dependencias de log4j`.
+- Un cambio **incompatible** (*breaking change*) se marca con `!` tras el tipo o el ámbito, o con un pie `BREAKING CHANGE:` en el cuerpo del mensaje: `feat(api)!: eliminar el endpoint /v1/usuarios`.
+
 ## Ejemplos sencillos
 ```bash
 git commit -m "feat: añadir registro de usuarios"
@@ -35,12 +42,17 @@ git commit -m "docs: update README.md"
 git commit -m "feat: add exception, model, service and ui classes"
 git commit -m "feat: add exception, utility and main classes"
 git commit -m "feat: add Menu, EditorManage and NewsManage classes" -m "Refactor price and score calculation out of News model into NewsManage utility class. Wire everything together in Main."
-git commit -m "feat: add new project files and code"
-git commit -m "feat: added more clases, utils and 'ui'. Refactored some code"
-git commit -m "fix: fix bugs and improve code"
-git commit -m "fix: improve code"
 git commit -m "refactor: improve code structure"
 git commit -m "style: remove comment and improve code formatting"
+```
+
+Estos otros, en cambio, son ejemplos de lo que **conviene evitar** (ver las buenas prácticas de abajo): son demasiado genéricos, mezclan cambios distintos o no usan el imperativo.
+
+```bash
+git commit -m "feat: add new project files and code"            # genérico: ¿qué ficheros, qué código?
+git commit -m "feat: added more classes, utils and 'ui'. Refactored some code"   # pasado y varios cambios mezclados
+git commit -m "fix: fix bugs and improve code"                   # ¿qué errores?
+git commit -m "fix: improve code"                                # no dice qué se corrige
 ```
 
 ## Buenas prácticas
@@ -174,6 +186,7 @@ Por ejemplo:
 | `refactor` | Reestructuración del código |
 | `test` | Pruebas |
 | `chore` | Mantenimiento |
+| `build` / `ci` / `perf` | Construcción y dependencias / integración continua / rendimiento |
 
 ## Flujo básico
 

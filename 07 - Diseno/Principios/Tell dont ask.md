@@ -226,7 +226,7 @@ public class ServicioPagos {
 
 Ahora la cuenta **protege sus propias reglas** (sus *invariantes*). Es imposible dejarla en un estado incorrecto desde fuera.
 
-> Este paso de «objetos que solo tienen datos y servicios que tienen toda la lógica» a «objetos con datos **y** comportamiento» es la diferencia entre un **modelo de dominio anémico** y un **modelo de dominio rico**.
+> Este paso de «objetos que solo tienen datos y servicios que tienen toda la lógica» a «objetos con datos **y** comportamiento» es la diferencia entre un **modelo de dominio anémico** y un **modelo de dominio rico** (se explica a fondo en [Modelo de dominio anémico y rico](<../../16 - Diseno guiado por el dominio/Modelo de dominio anemico y rico.md>)).
 
 ## 6. La Ley de Deméter
 

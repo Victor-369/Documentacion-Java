@@ -48,10 +48,10 @@ Solo con eso ya tienes `save`, `findById`, `findAll`, `deleteById`, `count`, `ex
 
 ```
 Repository<T, ID>                          ← interfaz "marcador", sin métodos
-  └── CrudRepository<T, ID>                ← CRUD básico (devuelve Iterable)
-        ├── ListCrudRepository<T, ID>      ← igual, pero devuelve List
-        └── PagingAndSortingRepository<T, ID> (*)
-              └── ListPagingAndSortingRepository<T, ID>
+  ├── CrudRepository<T, ID>                ← CRUD básico (devuelve Iterable)
+  │     └── ListCrudRepository<T, ID>      ← igual, pero devuelve List
+  └── PagingAndSortingRepository<T, ID> (*)
+        └── ListPagingAndSortingRepository<T, ID>
 
 Específicas de cada módulo:
   JpaRepository<T, ID>       ← CRUD + paginación + extras de JPA (flush, lotes…)

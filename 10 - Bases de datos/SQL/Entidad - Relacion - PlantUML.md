@@ -114,7 +114,7 @@ Todo diagrama empieza y termina con unas etiquetas delimitadoras:
 title Mi primer modelo E/R
 
 entity Cliente {
-  * id : INT
+  * id : BIGINT
   --
   nombre : VARCHAR(100)
 }
@@ -155,7 +155,7 @@ La palabra reservada `entity` representa una tabla o entidad. Es la forma más h
 ```plantuml
 @startuml
 entity Cliente {
-  id_cliente : INT
+  id_cliente : BIGINT
   nombre : VARCHAR(100)
   email : VARCHAR(150)
   fecha_alta : DATE
@@ -170,11 +170,11 @@ Cuando el nombre tiene espacios, tildes o se quiere un identificador corto para 
 ```plantuml
 @startuml
 entity "Línea de pedido" as linea {
-  id_linea : INT
+  id_linea : BIGINT
 }
 
 entity "Pedido" as pedido {
-  id_pedido : INT
+  id_pedido : BIGINT
 }
 
 pedido ||--|{ linea
@@ -188,12 +188,12 @@ Por convención, la clave primaria se coloca arriba, separada del resto de atrib
 ```plantuml
 @startuml
 entity Producto {
-  * id_producto : INT <<PK>>
+  * id_producto : BIGINT <<PK>>
   --
   * nombre : VARCHAR(120)
   * precio : DECIMAL(10,2)
   descripcion : TEXT
-  * id_categoria : INT <<FK>>
+  * id_categoria : BIGINT <<FK>>
 }
 @enduml
 ```
@@ -216,7 +216,7 @@ Tipos de separador disponibles:
 ```plantuml
 @startuml
 entity Empleado {
-  * id_empleado : INT <<PK>>
+  * id_empleado : BIGINT <<PK>>
   == Datos personales ==
   * nombre : VARCHAR(80)
   * apellidos : VARCHAR(120)
@@ -225,8 +225,8 @@ entity Empleado {
   * fecha_contratacion : DATE
   salario : DECIMAL(10,2)
   -- Auditoría --
-  creado_en : TIMESTAMP
-  modificado_en : TIMESTAMP
+  creado_en : TIMESTAMPTZ
+  modificado_en : TIMESTAMPTZ
 }
 @enduml
 ```
@@ -248,7 +248,7 @@ Dentro de entidades, notas y etiquetas se puede usar el lenguaje de marcado **Cr
 ```plantuml
 @startuml
 entity Usuario {
-  <&key> **id_usuario** : INT
+  <&key> **id_usuario** : BIGINT
   --
   **email** : VARCHAR(150)
   //telefono// : VARCHAR(20)
@@ -374,7 +374,7 @@ hide empty fields
 
 ## 6. Enumerados (enums)
 
-Los enumerados son muy útiles en E/R para documentar columnas con un conjunto cerrado de valores (`ENUM` de MySQL, restricciones `CHECK` o tablas de dominio).
+Los enumerados son muy útiles en E/R para documentar columnas con un conjunto cerrado de valores (tipos `ENUM` de PostgreSQL creados con `CREATE TYPE`, restricciones `CHECK` o tablas de dominio).
 
 ### 6.1. Enumerado simple
 
@@ -419,9 +419,9 @@ enum EstadoPedido {
 }
 
 entity Pedido {
-  * id_pedido : INT <<PK>>
+  * id_pedido : BIGINT <<PK>>
   --
-  * fecha : DATETIME
+  * fecha : TIMESTAMPTZ
   * estado : EstadoPedido
   * total : DECIMAL(10,2)
 }
@@ -483,12 +483,12 @@ hide circle
 skinparam linetype ortho
 
 entity Cliente {
-  * id_cliente : INT <<PK>>
+  * id_cliente : BIGINT <<PK>>
 }
 
 entity Pedido {
-  * id_pedido : INT <<PK>>
-  * id_cliente : INT <<FK>>
+  * id_pedido : BIGINT <<PK>>
+  * id_cliente : BIGINT <<FK>>
 }
 
 Cliente ||--o{ Pedido : realiza
@@ -532,16 +532,16 @@ A5 }o--o{ B5 : "N : M"
 hide circle
 
 entity Factura {
-  * id_factura : INT <<PK>>
+  * id_factura : BIGINT <<PK>>
 }
 
 entity LineaFactura {
-  * id_factura : INT <<PK, FK>>
+  * id_factura : BIGINT <<PK, FK>>
   * num_linea : INT <<PK>>
 }
 
 entity Cliente {
-  * id_cliente : INT <<PK>>
+  * id_cliente : BIGINT <<PK>>
 }
 
 Factura ||--|{ LineaFactura : "identificadora"
@@ -682,13 +682,13 @@ hide circle
 skinparam linetype ortho
 
 entity Usuario {
-  * id_usuario : INT <<PK>>
+  * id_usuario : BIGINT <<PK>>
   --
   * email : VARCHAR(150) <<UK>>
 }
 
 entity Perfil {
-  * id_usuario : INT <<PK, FK>>
+  * id_usuario : BIGINT <<PK, FK>>
   --
   biografia : TEXT
   avatar_url : VARCHAR(255)
@@ -706,16 +706,16 @@ hide circle
 skinparam linetype ortho
 
 entity Departamento {
-  * id_departamento : INT <<PK>>
+  * id_departamento : BIGINT <<PK>>
   --
   * nombre : VARCHAR(80)
 }
 
 entity Empleado {
-  * id_empleado : INT <<PK>>
+  * id_empleado : BIGINT <<PK>>
   --
   * nombre : VARCHAR(80)
-  * id_departamento : INT <<FK>>
+  * id_departamento : BIGINT <<FK>>
 }
 
 Departamento ||--o{ Empleado : emplea
@@ -732,21 +732,21 @@ hide circle
 skinparam linetype ortho
 
 entity Alumno {
-  * id_alumno : INT <<PK>>
+  * id_alumno : BIGINT <<PK>>
   --
   * nombre : VARCHAR(100)
 }
 
 entity Asignatura {
-  * id_asignatura : INT <<PK>>
+  * id_asignatura : BIGINT <<PK>>
   --
   * nombre : VARCHAR(100)
-  * creditos : TINYINT
+  * creditos : SMALLINT
 }
 
 entity Matricula {
-  * id_alumno : INT <<PK, FK>>
-  * id_asignatura : INT <<PK, FK>>
+  * id_alumno : BIGINT <<PK, FK>>
+  * id_asignatura : BIGINT <<PK, FK>>
   --
   * curso_academico : CHAR(9)
   nota : DECIMAL(4,2)
@@ -766,10 +766,10 @@ Un empleado puede tener un jefe, que a su vez es otro empleado:
 hide circle
 
 entity Empleado {
-  * id_empleado : INT <<PK>>
+  * id_empleado : BIGINT <<PK>>
   --
   * nombre : VARCHAR(80)
-  id_jefe : INT <<FK>>
+  id_jefe : BIGINT <<FK>>
 }
 
 Empleado |o--o{ Empleado : "es jefe de"
@@ -786,20 +786,20 @@ hide circle
 skinparam linetype ortho
 
 entity Persona {
-  * id_persona : INT <<PK>>
+  * id_persona : BIGINT <<PK>>
   --
   * nombre : VARCHAR(100)
   * dni : CHAR(9) <<UK>>
 }
 
 entity Profesor {
-  * id_persona : INT <<PK, FK>>
+  * id_persona : BIGINT <<PK, FK>>
   --
   * especialidad : VARCHAR(80)
 }
 
 entity Estudiante {
-  * id_persona : INT <<PK, FK>>
+  * id_persona : BIGINT <<PK, FK>>
   --
   * num_expediente : VARCHAR(20)
 }
@@ -831,24 +831,24 @@ hide circle
 skinparam linetype ortho
 
 entity Medico {
-  * id_medico : INT <<PK>>
+  * id_medico : BIGINT <<PK>>
 }
 
 entity Paciente {
-  * id_paciente : INT <<PK>>
+  * id_paciente : BIGINT <<PK>>
 }
 
 entity Sala {
-  * id_sala : INT <<PK>>
+  * id_sala : BIGINT <<PK>>
 }
 
 entity Cita {
-  * id_cita : INT <<PK>>
+  * id_cita : BIGINT <<PK>>
   --
-  * id_medico : INT <<FK>>
-  * id_paciente : INT <<FK>>
-  * id_sala : INT <<FK>>
-  * fecha_hora : DATETIME
+  * id_medico : BIGINT <<FK>>
+  * id_paciente : BIGINT <<FK>>
+  * id_sala : BIGINT <<FK>>
+  * fecha_hora : TIMESTAMPTZ
 }
 
 Medico ||--o{ Cita
@@ -866,18 +866,18 @@ A menudo es preferible una tabla de catálogo frente a un `ENUM`, ya que permite
 hide circle
 
 entity Provincia {
-  * id_provincia : TINYINT <<PK>>
+  * id_provincia : SMALLINT <<PK>>
   --
   * nombre : VARCHAR(50)
   * codigo_ine : CHAR(2) <<UK>>
 }
 
 entity Direccion {
-  * id_direccion : INT <<PK>>
+  * id_direccion : BIGINT <<PK>>
   --
   * calle : VARCHAR(150)
   * codigo_postal : CHAR(5)
-  * id_provincia : TINYINT <<FK>>
+  * id_provincia : SMALLINT <<FK>>
 }
 
 Provincia ||--o{ Direccion
@@ -1001,19 +1001,19 @@ skinparam linetype ortho
 
 package "Ventas" #EEF5FF {
   entity Pedido {
-    * id_pedido : INT <<PK>>
+    * id_pedido : BIGINT <<PK>>
   }
   entity LineaPedido {
-    * id_linea : INT <<PK>>
+    * id_linea : BIGINT <<PK>>
   }
 }
 
 package "Catálogo" #F0FFF0 {
   entity Producto {
-    * id_producto : INT <<PK>>
+    * id_producto : BIGINT <<PK>>
   }
   entity Categoria {
-    * id_categoria : INT <<PK>>
+    * id_categoria : BIGINT <<PK>>
   }
 }
 
@@ -1044,7 +1044,7 @@ together { }
 hide circle
 
 entity Pedido {
-  * id_pedido : INT <<PK>>
+  * id_pedido : BIGINT <<PK>>
   * total : DECIMAL(10,2)
 }
 
@@ -1154,7 +1154,7 @@ PlantUML incluye temas predefinidos:
 hide circle
 
 entity Cliente {
-  * id : INT
+  * id : BIGINT
 }
 @enduml
 ```
@@ -1250,16 +1250,16 @@ skinparam linetype ortho
 !endfunction
 
 entity Cliente {
-  $pk("id_cliente") : INT
+  $pk("id_cliente") : BIGINT
   --
   $uk("email") : VARCHAR(150)
   nombre : VARCHAR(100)
 }
 
 entity Pedido {
-  $pk("id_pedido") : INT
+  $pk("id_pedido") : BIGINT
   --
-  $fk("id_cliente") : INT
+  $fk("id_cliente") : BIGINT
   fecha : DATE
 }
 
@@ -1275,9 +1275,9 @@ hide circle
 
 !procedure $auditoria()
   -- Auditoría --
-  creado_en : TIMESTAMP
+  creado_en : TIMESTAMPTZ
   creado_por : VARCHAR(50)
-  modificado_en : TIMESTAMP
+  modificado_en : TIMESTAMPTZ
   modificado_por : VARCHAR(50)
 !endprocedure
 
@@ -1286,7 +1286,7 @@ entity "$nombre" as $alias << (T,#ADD1B2) >>
 !endprocedure
 
 $tabla("Cliente", cli) {
-  * id_cliente : INT
+  * id_cliente : BIGINT
   nombre : VARCHAR(100)
   $auditoria()
 }
@@ -1302,11 +1302,11 @@ $tabla("Cliente", cli) {
 hide circle
 
 entity Producto {
-  * id_producto : INT
+  * id_producto : BIGINT
   nombre : VARCHAR(100)
 !if ($MOSTRAR_AUDITORIA)
   -- Auditoría --
-  creado_en : TIMESTAMP
+  creado_en : TIMESTAMPTZ
 !endif
 }
 @enduml
@@ -1357,7 +1357,7 @@ title Modelo de datos — Tienda online
 package "Clientes" #EEF5FF {
 
   entity Cliente {
-    $pk("id_cliente") : INT
+    $pk("id_cliente") : BIGINT
     --
     * nombre : VARCHAR(100)
     * apellidos : VARCHAR(150)
@@ -1367,9 +1367,9 @@ package "Clientes" #EEF5FF {
   }
 
   entity Direccion {
-    $pk("id_direccion") : INT
+    $pk("id_direccion") : BIGINT
     --
-    $fk("id_cliente") : INT
+    $fk("id_cliente") : BIGINT
     * calle : VARCHAR(150)
     * ciudad : VARCHAR(80)
     * codigo_postal : CHAR(5)
@@ -1381,16 +1381,16 @@ package "Clientes" #EEF5FF {
 package "Catálogo" #F0FFF0 {
 
   entity Categoria {
-    $pk("id_categoria") : INT
+    $pk("id_categoria") : BIGINT
     --
     * nombre : VARCHAR(80)
-    $fk("id_categoria_padre") : INT
+    $fk("id_categoria_padre") : BIGINT
   }
 
   entity Producto {
-    $pk("id_producto") : INT
+    $pk("id_producto") : BIGINT
     --
-    $fk("id_categoria") : INT
+    $fk("id_categoria") : BIGINT
     * sku : VARCHAR(30) <<UK>>
     * nombre : VARCHAR(150)
     descripcion : TEXT
@@ -1410,31 +1410,31 @@ package "Catálogo" #F0FFF0 {
 package "Ventas" #FFF7E6 {
 
   entity Pedido {
-    $pk("id_pedido") : INT
+    $pk("id_pedido") : BIGINT
     --
-    $fk("id_cliente") : INT
-    $fk("id_direccion_envio") : INT
-    * fecha : DATETIME
+    $fk("id_cliente") : BIGINT
+    $fk("id_direccion_envio") : BIGINT
+    * fecha : TIMESTAMPTZ
     * estado : EstadoPedido
     * total : DECIMAL(10,2)
   }
 
   entity LineaPedido {
-    $pk("id_pedido") : INT
+    $pk("id_pedido") : BIGINT
     $pk("num_linea") : SMALLINT
     --
-    $fk("id_producto") : INT
+    $fk("id_producto") : BIGINT
     * cantidad : INT
     * precio_unitario : DECIMAL(10,2)
   }
 
   entity Pago {
-    $pk("id_pago") : INT
+    $pk("id_pago") : BIGINT
     --
-    $fk("id_pedido") : INT
+    $fk("id_pedido") : BIGINT
     * metodo : MetodoPago
     * importe : DECIMAL(10,2)
-    * fecha : DATETIME
+    * fecha : TIMESTAMPTZ
     referencia_externa : VARCHAR(100)
   }
 
@@ -1489,11 +1489,13 @@ endlegend
 
 ### SQL equivalente (fragmento)
 
-Para comprobar la correspondencia entre diagrama y esquema físico:
+Para comprobar la correspondencia entre diagrama y esquema físico (sintaxis de PostgreSQL 18):
 
 ```sql
+CREATE TYPE estado_pedido AS ENUM ('PENDIENTE','PAGADO','ENVIADO','ENTREGADO','CANCELADO');
+
 CREATE TABLE cliente (
-  id_cliente   INT          PRIMARY KEY AUTO_INCREMENT,
+  id_cliente   BIGINT       GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   nombre       VARCHAR(100) NOT NULL,
   apellidos    VARCHAR(150) NOT NULL,
   email        VARCHAR(150) NOT NULL UNIQUE,
@@ -1502,20 +1504,20 @@ CREATE TABLE cliente (
 );
 
 CREATE TABLE pedido (
-  id_pedido          INT           PRIMARY KEY AUTO_INCREMENT,
-  id_cliente         INT           NOT NULL,
-  id_direccion_envio INT           NOT NULL,
-  fecha              DATETIME      NOT NULL,
-  estado             ENUM('PENDIENTE','PAGADO','ENVIADO','ENTREGADO','CANCELADO') NOT NULL,
+  id_pedido          BIGINT        GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  id_cliente         BIGINT        NOT NULL,
+  id_direccion_envio BIGINT        NOT NULL,
+  fecha              TIMESTAMPTZ   NOT NULL,
+  estado             estado_pedido NOT NULL,
   total              DECIMAL(10,2) NOT NULL,
   FOREIGN KEY (id_cliente)         REFERENCES cliente(id_cliente),
   FOREIGN KEY (id_direccion_envio) REFERENCES direccion(id_direccion)
 );
 
 CREATE TABLE linea_pedido (
-  id_pedido       INT           NOT NULL,
+  id_pedido       BIGINT        NOT NULL,
   num_linea       SMALLINT      NOT NULL,
-  id_producto     INT           NOT NULL,
+  id_producto     BIGINT        NOT NULL,
   cantidad        INT           NOT NULL CHECK (cantidad > 0),
   precio_unitario DECIMAL(10,2) NOT NULL,
   PRIMARY KEY (id_pedido, num_linea),
@@ -1535,7 +1537,7 @@ Correspondencia entre diagrama y SQL:
 | `\|\|--\|{` (identificadora) | FK incluida en la PK compuesta |
 | `\|\|..o{` (no identificadora) | FK como columna normal |
 | `\|o..` (cero o uno) | FK que admite `NULL` |
-| `enum` | `ENUM(...)`, `CHECK (... IN (...))` o tabla de dominio |
+| `enum` | `CREATE TYPE ... AS ENUM (...)`, `CHECK (... IN (...))` o tabla de dominio |
 
 ---
 

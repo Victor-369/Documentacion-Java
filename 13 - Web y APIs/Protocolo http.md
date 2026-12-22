@@ -68,7 +68,7 @@ POST /productos HTTP/1.1
 Host: api.tienda.com
 Content-Type: application/json
 Accept: application/json
-Content-Length: 41
+Content-Length: 38
 
 {"nombre": "Teclado", "precio": 29.99}
 ```
@@ -86,7 +86,7 @@ Una petición tiene cuatro partes:
 HTTP/1.1 201 Created
 Content-Type: application/json
 Location: /productos/42
-Content-Length: 50
+Content-Length: 48
 
 {"id": 42, "nombre": "Teclado", "precio": 29.99}
 ```

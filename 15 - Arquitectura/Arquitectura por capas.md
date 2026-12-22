@@ -285,7 +285,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 - **El servicio devuelve `ResponseEntity` o usa `HttpStatus`.** El servicio no debe saber de HTTP.
 - **Devolver entidades directamente en la API.** Expones detalles internos y acoplas la API al almacenamiento. Usa DTOs.
 - **Controlador que usa el repositorio directamente.** Te saltas la capa de negocio.
-- **Servicios "anémicos" que solo reenvían llamadas.** Si el servicio no aporta nada, revisa si la lógica está en el sitio correcto.
+- **Servicios "anémicos" que solo reenvían llamadas.** Si el servicio no aporta nada, revisa si la lógica está en el sitio correcto (ver [Modelo de dominio anémico y rico](<../16 - Diseno guiado por el dominio/Modelo de dominio anemico y rico.md>)).
 
 ## Resumen
 

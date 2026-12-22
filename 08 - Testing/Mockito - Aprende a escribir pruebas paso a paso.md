@@ -695,7 +695,7 @@ El test:
 void nuevoCodigo_usaUnUuidAleatorio() {
     var uuidFijo = UUID.fromString("123e4567-e89b-12d3-a456-426614174000");
 
-    try (MockedStatic<UUID> uuidMock = mockStatic(UUID.class)) {
+    try (MockedStatic<UUID> uuidMock = mockStatic(UUID.class, CALLS_REAL_METHODS)) {
         uuidMock.when(UUID::randomUUID).thenReturn(uuidFijo);
 
         String codigo = new GeneradorCodigos().nuevoCodigo();
@@ -705,6 +705,8 @@ void nuevoCodigo_usaUnUuidAleatorio() {
     // Fuera del try, UUID.randomUUID() vuelve a funcionar con normalidad
 }
 ```
+
+> ⚠️ **¿Por qué `CALLS_REAL_METHODS`?** Por defecto, `mockStatic` anula **todos** los métodos estáticos de la clase, también los que usa internamente. `UUID.toString()` se apoya en métodos estáticos de la propia clase y, con el *mock* por defecto, el texto del UUID sale vacío (caracteres nulos), así que el `assertEquals` falla (comprobado con Mockito 5.20.0 y JDK 25). Con `CALLS_REAL_METHODS` solo se simula lo que programas con `when(...)`; el resto sigue funcionando de verdad. `CALLS_REAL_METHODS` es una constante de `org.mockito.Mockito` (ya disponible con `import static org.mockito.Mockito.*`).
 
 > ⚠️ Usa **siempre** `try-with-resources`. Si no cierras el `MockedStatic`, el método estático seguirá simulado y afectará a otros tests.
 

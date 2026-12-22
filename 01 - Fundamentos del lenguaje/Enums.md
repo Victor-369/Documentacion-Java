@@ -267,7 +267,7 @@ describir(new Tarot("El Loco"));     // "Es un tarot: El Loco"
 Reglas del JEP:
 
 - Cuando el selector **es** del tipo enum, se puede seguir usando el nombre simple (`case OROS`), e incluso cualificarlo aunque sea innecesario.
-- Cuando el selector **no es** del tipo enum, el nombre **debe** estar cualificado. Usar `case TAILS` en lugar de `case Coin.TAILS` es un error de compilación.
+- Cuando el selector **no es** del tipo enum, el nombre **debe** estar cualificado. Usar `case OROS` en lugar de `case Palo.OROS` es un error de compilación.
 
 Sin esta mejora habría que escribir un patrón con guarda por cada constante (`case Palo p when p == Palo.OROS`).
 

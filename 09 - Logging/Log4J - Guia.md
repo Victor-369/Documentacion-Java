@@ -64,7 +64,7 @@ Log4j 2 se divide en dos módulos principales:
 - **`log4j-core`**: la implementación real (appenders, layouts, configuración…).
 
 > Comprueba siempre la última versión estable en <https://logging.apache.org/log4j/2.x/> o en Maven Central. En la última revisión de esta guía (noviembre de 2026) la última es la **2.26.1**.
-> Usa siempre la versión más reciente: las anteriores a la 2.17.1 tienen la vulnerabilidad crítica **Log4Shell** (CVE-2021-44228), y a lo largo de 2026 se han publicado nuevos CVE que corrigen las versiones 2.25.x y 2.26.x más recientes.
+> Usa siempre la versión más reciente: las anteriores a la 2.15.0 tienen la vulnerabilidad crítica **Log4Shell** (CVE-2021-44228), y las anteriores a la 2.17.1 siguen afectadas por los CVE relacionados que se corrigieron después (CVE-2021-45046, CVE-2021-45105 y CVE-2021-44832). Además, a lo largo de 2026 se han publicado nuevos CVE, corregidos en las versiones 2.25.x y 2.26.x más recientes.
 
 ### Maven (`pom.xml`)
 
@@ -282,7 +282,7 @@ El atributo `pattern` define qué aparece en cada línea.
 | `%d{yyyy-MM-dd HH:mm:ss.SSS}` | Fecha y hora |
 | `%level` / `%-5level` | Nivel del mensaje (`-5` = alineado a la izquierda, 5 caracteres) |
 | `%t` / `%thread` | Nombre del hilo |
-| `%logger{36}` | Nombre del logger (normalmente la clase), abreviado a 36 caracteres |
+| `%logger{36}` | Nombre del logger (normalmente la clase). En Log4j 2 el número indica **cuántos componentes del nombre** se muestran empezando por la derecha, no un número de caracteres (eso es Logback): `%logger{36}` muestra `com.ejemplo.PedidoService` completo, `%logger{1}` muestra `PedidoService` y `%logger{1.}` abrevia los paquetes a una letra: `c.e.PedidoService` |
 | `%C` | Nombre de la clase *(costoso)* |
 | `%M` | Nombre del método *(costoso)* |
 | `%L` | Número de línea *(costoso)* |
@@ -478,7 +478,7 @@ public void atenderPeticion(String usuario, String idPeticion) {
 En el patrón, usa `%X{clave}`:
 
 ```xml
-<PatternLayout pattern="%d{HH:mm:ss.SSS} [%X{usuario}] [%X{idPeticion}] %-5level %logger{20} - %msg%n"/>
+<PatternLayout pattern="%d{HH:mm:ss.SSS} [%X{usuario}] [%X{idPeticion}] %-5level %logger{1.} - %msg%n"/>
 ```
 
 Salida:
@@ -563,7 +563,7 @@ Para que Log4j **recargue** la configuración automáticamente cuando el fichero
 | Síntoma | Causa probable | Solución |
 |---|---|---|
 | No aparece ningún log (salvo errores) | Falta `log4j2.xml` o está fuera de `resources` | Colócalo en `src/main/resources` y recompila |
-| Aparece el aviso `ERROR StatusLogger Log4j2 could not find a logging implementation` | Falta la dependencia `log4j-core` | Añade `log4j-core` al `pom.xml` |
+| Aparece el aviso `ERROR Log4j API could not find a logging provider.` (en versiones antiguas: `ERROR StatusLogger Log4j2 could not find a logging implementation`) | Falta la dependencia `log4j-core` | Añade `log4j-core` al `pom.xml` |
 | Mensajes duplicados | Logger con `additivity` a `true` y los mismos appenders que el `Root` | Pon `additivity="false"` |
 | No salen los mensajes `DEBUG` | El nivel del logger o del `Root` es `info` | Baja el nivel a `debug` |
 | No se crea el fichero de log | Ruta sin permisos o error de configuración | Pon `status="DEBUG"` y revisa los mensajes internos |

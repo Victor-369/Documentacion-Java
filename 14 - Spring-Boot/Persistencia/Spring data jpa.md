@@ -4,7 +4,7 @@
 
 ### Bases de datos relacionales
 
-Una base de datos relacional guarda la información en **tablas** con filas y columnas. Las tablas se relacionan entre sí mediante **claves**: cada fila tiene una **clave primaria** que la identifica, y otras tablas la referencian con **claves foráneas**. Se consultan con **SQL**. Ejemplos: PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, H2.
+Una base de datos relacional guarda la información en **tablas** con filas y columnas. Las tablas se relacionan entre sí mediante **claves**: cada fila tiene una **clave primaria** que la identifica, y otras tablas la referencian con **claves foráneas**. Se consultan con **SQL**. Ejemplos: PostgreSQL, Oracle, SQL Server, H2. En esta documentación se usa **PostgreSQL 18**.
 
 ### ORM
 
@@ -72,7 +72,7 @@ La forma más cómoda de tener PostgreSQL en desarrollo es con Docker. Crea un f
 ```yaml
 services:
   postgres:
-    image: postgres:17
+    image: postgres:18
     environment:
       POSTGRES_DB: tienda
       POSTGRES_USER: tienda

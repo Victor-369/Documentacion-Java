@@ -221,13 +221,13 @@ Cada vez que completes un trozo de trabajo con sentido:
 
 ```bash
 git add .
-git commit -m "Añadir validación de usuario en el login"
+git commit -m "feat: añadir validación de usuario en el login"
 ```
 
 Consejos:
 
 - Un commit = un cambio con sentido. Mejor varios commits pequeños que uno enorme.
-- El mensaje explica **qué** hace el cambio: `"Añadir validación de usuario en el login"`, no `"cambios"`.
+- El mensaje explica **qué** hace el cambio: `"feat: añadir validación de usuario en el login"`, no `"cambios"`. Sigue la convención de [Conventional Commits](<Conventional Commits.md>) (`tipo: descripción`).
 - Si solo quieres añadir un archivo concreto: `git add src/login.py`.
 
 ### Paso 4 · Mantener tu rama al día con `dev` (Persona A)
@@ -403,7 +403,7 @@ git checkout dev
 
    ```bash
    git add .
-   git commit -m "Avance del formulario de registro"
+   git commit -m "feat: añadir primeros campos del formulario de registro"
    ```
 
 2. Actualiza `dev` y haz rebase:
@@ -426,7 +426,7 @@ git checkout dev
 
 ```text
 CONFLICT (content): Merge conflict in src/login.py
-error: could not apply a1b2c3d... Añadir validación de usuario en el login
+error: could not apply a1b2c3d... feat: añadir validación de usuario en el login
 ```
 
 Significa que tú y tu compañero habéis cambiado **las mismas líneas** del mismo archivo, y Git no sabe con cuál quedarse.
@@ -448,7 +448,7 @@ Significa que tú y tu compañero habéis cambiado **las mismas líneas** del mi
    max_intentos = 5
    =======
    max_intentos = 3
-   >>>>>>> a1b2c3d (Añadir validación de usuario en el login)
+   >>>>>>> a1b2c3d (feat: añadir validación de usuario en el login)
    ```
 
    - Entre `<<<<<<< HEAD` y `=======`: lo que **ya está en `dev`**.
@@ -509,7 +509,7 @@ Tu rama vuelve exactamente al estado anterior a `git rebase dev`. No se pierde n
 
    ```bash
    git add .
-   git commit -m "Corregir mensaje de error del login según revisión"
+   git commit -m "fix: corregir mensaje de error del login según revisión"
    ```
 
 4. Sube los cambios:

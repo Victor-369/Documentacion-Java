@@ -92,7 +92,7 @@ Y el almacén de certificados de confianza por defecto (`cacerts`) está en:
 - **TLS 1.3** está soportado y es el preferido; TLS 1.0 y 1.1 están deshabilitados.
 - **MD5 y SHA-1** se consideran débiles. No los uses para seguridad (firmas, contraseñas, integridad).
 - **DES y 3DES** están desaconsejados o deshabilitados. Usa **AES**.
-- **RSA** de menos de 2048 bits está restringido.
+- **RSA** de menos de 1024 bits está deshabilitado para certificados y firmas de JAR; por debajo de 2048 bits se considera **heredado** (`jdk.security.legacyAlgorithms`): `keytool` y `jarsigner` avisan, aunque no lo bloquean. Usa al menos 2048 (mejor 3072).
 - El formato de *keystore* por defecto es **PKCS12** (desde Java 9).
 
 ### 4.5. Novedades de criptografía en versiones recientes

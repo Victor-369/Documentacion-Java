@@ -103,7 +103,7 @@ El uso de excepciones permite separar el código encargado de gestionar los erro
 
 Es necesario decidir qué tipo de excepción utilizar.
 
-El criterio indicado en el artículo es:
+El criterio que propone la guía oficial de Java (*The Java Tutorials*, apartado «Unchecked Exceptions — The Controversy») es:
 
 - Si se puede esperar razonablemente que el cliente pueda recuperarse de una excepción, se debe utilizar una **checked exception**.
 - Si el cliente no puede hacer nada para recuperarse de la excepción, se debe utilizar una **unchecked exception**.
@@ -200,9 +200,14 @@ Además de `RuntimeException`, la clase `Error` y sus subclases (`OutOfMemoryErr
 
 Las checked exceptions y las unchecked exceptions son las dos categorías principales de excepciones en Java.
 
-Las **checked exceptions** se verifican durante la compilación y deben declararse o gestionarse. El artículo las relaciona con situaciones en las que el cliente puede recuperarse de la excepción.
+Las **checked exceptions** se verifican durante la compilación y deben declararse o gestionarse. La guía oficial las relaciona con situaciones en las que el cliente puede recuperarse de la excepción.
 
-Las **unchecked exceptions** no se verifican durante la compilación y no es necesario declararlas mediante `throws`. El artículo las relaciona con errores que se producen dentro de la lógica del programa y de los que el cliente no puede recuperarse.
+Las **unchecked exceptions** no se verifican durante la compilación y no es necesario declararlas mediante `throws`. La guía oficial las relaciona con errores que se producen dentro de la lógica del programa y de los que el cliente no puede recuperarse.
 
 La decisión entre ambos tipos se basa, por tanto, en si el código que recibe la excepción puede recuperarse razonablemente de ella.
+
+## Referencias
+
+- Oracle — The Java Tutorials, «Unchecked Exceptions — The Controversy»: <https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html>
+- Baeldung — Checked and Unchecked Exceptions in Java: <https://www.baeldung.com/java-checked-unchecked-exceptions>
 
